@@ -588,3 +588,80 @@ cioè il campo magnetico è sempre perpendicolare sia al campo elettrico sia all
 La \eqref{eq:campi_ritardati} è il risultato centrale del capitolo, e la sua struttura a due addendi riassume tutto il percorso fatto finora.\\
 Il primo termine non contiene l'accelerazione e decresce come $1/R^2$: è il \mkeyword{campo di velocità}campo di velocità, presente anche per una particella in moto rettilineo uniforme. Ponendo $\dot{\boldsymbol{\beta}} = 0$ sopravvive solo lui e si ritrova il campo schiacciato ricavato nella sezione precedente, con il suo denominatore $\gamma^2(1-\beta^2\sin^2\phi)^{3/2}$.\\
 Il secondo termine è lineare in $\dot{\boldsymbol{\beta}}$ e decresce come $1/R$: è il \mkeyword{campo di accelerazione}campo di accelerazione, cioè il campo di irraggiamento. Nel limite $\beta \to 0$ il doppio prodotto vettoriale si riduce a $\hat{\mathbf{n}}\times(\hat{\mathbf{n}}\times\dot{\boldsymbol{\beta}})$, di modulo $a\sin\theta/c$, e si recupera esattamente la \eqref{eq:campo_radiazione}.
+
+\subsection{Radazione emessa da una carica in moto accelerato in regime relativistico}
+
+Andiamo adesso a studiare come irradia una carica in moto accelerato quando è in regime relativistico.\\
+Sappiamo che il vettore di Poynting\mkeyword{vettore di Poynting} è definito come 
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \mathbf{S} = \frac{c}{4\pi} \mathbf{E} \times \mathbf{B}
+\end{equation}
+\end{tcolorbox}
+Questa relazione si può semplificare sfruttando la \eqref{eq:campo_magnetico_LW}, da cui 
+\begin{equation}
+    \mathbf{S} = \frac{c}{4\pi} \mathbf{E} \times (\hat{\mathbf{n}} \times \mathbf{E}) = \frac{c}{4\pi} [ \hat{\mathbf{n}} (\mathbf{E}\cdot \mathbf{E}) - \mathbf{E} (\hat{\mathbf{n}} \cdot \mathbf{E}) ] = \frac{c}{4\pi} E^2 \hat{\mathbf{n}} 
+\end{equation}
+Nel caso di nostro interesse il campo elettrico risulta essere \eqref{eq:campi_ritardati}, tuttavia si nota che il campo di velocità decresce come $1/R^2$ mentre il campo di accelerazione come $1/R$ e dato che il nostro obittivo sarà quello di trovare la potenza irradiata per unità di angolo solido, cioè $R^2 (\mathbf{S \cdot \hat{\mathbf{n}}})$, possiamo escludere sin da subito le componenti del campo che decrescono più rapidamente di $1/R$, cosa che ci porta a considerare solamente la parte del campo di accelerazione del campo elettrico.
+\begin{equation}
+\label{eq:vettore_Poynting_interessante}
+    [\mathbf{S} \cdot \hat{\mathbf{n}}]_{\text{rit}} = \frac{e^2}{4\pi c} \left[ \frac{1}{R^2} \left| \frac{\hat{\mathbf{n}} \times \left\{ (\hat{\mathbf{n}}- \boldsymbol{\beta}) \times \dot{\boldsymbol{\beta}} \right\}}{(1 - \boldsymbol{\beta} \cdot \hat{\mathbf{n}})^3} \right|^2 \right]_{\text{rit}}
+\end{equation}
+È evidente che sono presenti due tipi di effetti relativistici. Uno è l'effetto della particolare relazione spaziale fra $\boldsymbol{\beta}$ e $\dot{\boldsymbol{\beta}}$, che determinerà i dettagli della distribuzione angolare, l'altro è un effetto relativistico generale, dovuto alla trasformazione dal sistema di riferimento solidale con la particella a quello dell'osservatore e che si manifesta con la presenza dei fattori $(1 - \boldsymbol{\beta} \cdot \hat{\mathbf{n}})$ nel denominatore.\\
+Nella \eqref{eq:vettore_Poynting_interessante} il prodotto $\mathbf{S} \cdot \hat{\mathbf{n}}$ è l'energia per unità di superficie e per unità di tempo (rivelata in un punti di osservazione al tempo $t$) della radiazione emessa da una carica nell'istante $t' = t - R(t')/c$. Se vogliamo calcolare l'energia irradiata in un periodo di accelerazione finito, diciamo da $t' = T_1$ a $t' = T_2$, scriviamo 
+\begin{equation}
+    E = \int_{t = T_1 + [R(T_1)/c]}^{t = T_2 + [R(T_2)/c]} [\mathbf{S} \cdot \hat{\mathbf{n}}]_{\text{rit}} \ dt
+\end{equation}
+L'energia raccolta per unità di superficie nel punto di osservazione si ottiene integrando $\mathbf{S}\cdot\hat{\mathbf{n}}$ sul tempo \emph{dell'osservatore}. Ogni evento di emissione che avviene all'istante $t'$ viene però rivelato all'istante
+\begin{equation}
+    t(t') = t' + \frac{R(t')}{c}
+    \label{eq:mappa_tempi}
+\end{equation}
+ed è questa relazione a legare fra loro i due intervalli: all'intervallo di emissione $t' \in [T_1, T_2]$ corrisponde l'intervallo di ricezione
+\begin{equation*}
+    t \in \left[\,T_1 + \frac{R(T_1)}{c}\;,\;\; T_2 + \frac{R(T_2)}{c}\,\right]
+\end{equation*}
+che sono esattamente gli estremi del primo integrale.\\
+Possiamo allora usare la \eqref{eq:mappa_tempi} come cambio di variabile, ed è lecito farlo perché $t(t')$ è strettamente crescente. Derivando infatti
+\begin{equation*}
+    \frac{dt}{dt'} = 1 + \frac{1}{c}\frac{dR}{dt'}
+\end{equation*}
+e osservando che la distanza carica-osservatore non può variare più rapidamente di quanto si muova la carica stessa, cioè $\left|dR/dt'\right| \leq v < c$, si conclude che la derivata è ovunque positiva. La corrispondenza fra istante di emissione e istante di ricezione è dunque biunivoca: i segnali arrivano nello stesso ordine in cui sono stati emessi. Sostituendo $dt = (dt/dt')\,dt'$ e trasformando gli estremi secondo la \eqref{eq:mappa_tempi} si ottiene
+\begin{equation}
+    E = \int_{t = T_1 + [R(T_1)/c]}^{t = T_2 + [R(T_2)/c]} \left[\mathbf{S}\cdot\hat{\mathbf{n}}\right]_{\text{rit}}\, dt = \int_{t' = T_1}^{t' = T_2} \left(\mathbf{S}\cdot\hat{\mathbf{n}}\right)\frac{dt}{dt'}\, dt'
+    \label{eq:energia_cambio_variabile}
+\end{equation}
+Si noti che nel primo integrale il pedice $\text{rit}$ serve a ricordare che la variabile di integrazione è il tempo di osservazione, mentre il campo va valutato al tempo ritardato corrispondente; dopo il cambio di variabile la variabile di integrazione è il tempo di emissione, e il pedice diventa superfluo.
+
+Vediamo quindi che la quantità utile e significativa è $(\mathbf{S} \cdot \hat{\mathbf{n}})(dt/dt')$, la potenza irradiata per unità di superficie espressa in termini del tempo proprio della carica. \\
+Definiamo quindi la potenza irradiata per unità di angolo solido come 
+\begin{equation}
+    \frac{dP(t')}{d\Omega} = R^2 (\mathbf{S} \cdot \hat{\mathbf{n}}) \frac{dt}{dt'}
+\end{equation}
+Indicando con $\mathbf{r}(t')$ la posizione occupata dalla carica al tempo ritardato, si ha $\mathbf{R}(t') = \mathbf{x} - \mathbf{r}(t')$ e quindi
+\begin{equation*}
+    \frac{dR}{dt'} = \frac{d}{dt'}\sqrt{\mathbf{R}\cdot\mathbf{R}} = \frac{1}{2}\frac{1}{\sqrt{\mathbf{R}\cdot\mathbf{R}}}\;2\,\mathbf{R}\cdot\frac{d\mathbf{R}}{dt'} = \hat{\mathbf{n}}\cdot\frac{d\mathbf{R}}{dt'}
+\end{equation*}
+avendo riconosciuto $\mathbf{R}/R = \hat{\mathbf{n}}$. Il punto di osservazione $\mathbf{x}$ è fisso, per cui l'unica dipendenza da $t'$ è quella della posizione della carica e si ha $d\mathbf{R}/dt' = -\mathbf{v}(t') = -c\,\boldsymbol{\beta}$. Sostituendo si ottiene
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \frac{dt}{dt'} = 1 - \boldsymbol{\beta}\cdot\hat{\mathbf{n}} \equiv \kappa
+    \label{eq:jacobiano_tempi}
+\end{equation}
+\end{tcolorbox}
+Ritroviamo dunque lo stesso fattore che compariva nei potenziali di Liénard-Wiechert. Quando la carica si muove verso l'osservatore $\kappa$ è piccolo.\\
+Sostituendo la \eqref{eq:jacobiano_tempi} e la \eqref{eq:vettore_Poynting_interessante} nella definizione di $dP(t')/d\Omega$ si ottiene infine
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \frac{dP(t')}{d\Omega} = \frac{e^2}{4\pi c}\,\frac{\left|\hat{\mathbf{n}}\times\left\{(\hat{\mathbf{n}}-\boldsymbol{\beta})\times\dot{\boldsymbol{\beta}}\right\}\right|^2}{\left(1 - \boldsymbol{\beta}\cdot\hat{\mathbf{n}}\right)^5}
+    \label{eq:distribuzione_angolare}
+\end{equation}
+\end{tcolorbox}
+
+\newpage
+
+Conviene riassumere le potenze di $\kappa$ che si sono accumulate lungo la catena, perché è il punto in cui è più facile sbagliare di un fattore:
+\begin{equation*}
+    E_{\text{rad}} \propto \frac{1}{\kappa^{3}} \qquad \longrightarrow \qquad \mathbf{S}\cdot\hat{\mathbf{n}} \propto \frac{1}{\kappa^{6}} \qquad \longrightarrow \qquad \frac{dP(t')}{d\Omega} \propto \frac{1}{\kappa^{5}}
+\end{equation*}
+Le prime due discendono l'una dall'altra, essendo il vettore di Poynting quadratico nel campo; la terza differisce per il jacobiano \eqref{eq:jacobiano_tempi}. Il punto da tenere presente è che le ultime due rispondono a domande diverse: se si vuole l'energia che l'osservatore riceve per unità del \emph{proprio} tempo la potenza corretta è la sesta, se si vuole quella che la carica emette per unità del tempo di emissione è la quinta.
