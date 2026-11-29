@@ -1,0 +1,50 @@
+\chapter{Perdite per irraggiamento negli acceleratori}
+
+Nel capitolo di teoria abbiamo ricavato la potenza irraggiata da una carica in moto relativistico in due forme equivalenti, la \eqref{eq:potenza_separata} in funzione dell'accelerazione e la \eqref{eq:potenza_separata_forze} in funzione della forza, e abbiamo visto qualitativamente perché le due potenze di $\gamma$ distinguano un acceleratore lineare da uno circolare. Applichiamo ora quelle formule ai due casi, per vedere quanto valgono davvero le perdite nelle macchine reali.
+
+\section{Acceleratore lineare}
+
+In un \mkeyword{linac}linac la particella attraversa una successione di cavità che le applicano un campo elettrico $\mathbf{E}_{\text{acc}}$ diretto lungo la traiettoria, per cui $\mathbf{F} = q\mathbf{E}_{\text{acc}}$ è interamente parallela alla velocità. La \eqref{eq:potenza_separata_forze} dà allora immediatamente
+%
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    P_\parallel = \frac{2}{3}\frac{q^4 E_{\text{acc}}^2}{m^2c^3}
+    \label{eq:potenza_linac}
+\end{equation}
+\end{tcolorbox}
+Il fatto notevole è che non compare $\gamma$: la potenza irraggiata in un linac dipende solo dal gradiente accelerante e dalla particella, non dall'energia che questa ha già raggiunto. Per quanto in alto si spinga la macchina, la perdita resta la stessa.
+
+\section{Acceleratore circolare}
+
+In una macchina circolare la forza è quella magnetica, perpendicolare alla velocità, e l'accelerazione è quella centripeta $a_\perp = v^2/\rho \simeq c^2/\rho$, dove $\rho$ è il raggio di curvatura. Dalla \eqref{eq:potenza_separata} si ottiene
+\begin{equation}
+    P_\perp = \frac{2}{3}\frac{q^2 c\,\gamma^4}{\rho^2}
+    \label{eq:potenza_circolare}
+\end{equation}
+e qui il $\gamma^4$ non si semplifica con nulla. La quantità di interesse pratico non è però la potenza istantanea, bensì l'energia persa in un giro completo: percorrendo l'orbita in un tempo $T = 2\pi\rho/c$,
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    U_0 = P_\perp\,T = \frac{4\pi}{3}\frac{q^2\gamma^4}{\rho} \propto \frac{E^4}{m^4\rho}
+    \label{eq:energia_per_giro}
+\end{equation}
+\end{tcolorbox}
+avendo usato $\gamma = E/mc^2$. L'energia persa per giro cresce dunque come la \emph{quarta} potenza dell'energia e decresce come la quarta potenza della massa.
+
+\section{Due esempi numerici}
+
+\subsection*{Protoni di LHC}
+
+Per un protone del Run~1, con $E = 6,8$ TeV e $m_pc^2 = 0,938$ GeV, si ha $\gamma = 7,25\times10^3$; con $\rho = 2800$ m le \eqref{eq:potenza_circolare} e \eqref{eq:energia_per_giro} danno
+%
+\begin{equation*}
+    P_\perp = 1,62\times10^{-11}\ \mathrm{W} \quad , \quad T = 5,87\times10^{-5}\ \mathrm{s} \quad , \quad U_0 = 5,94\ \mathrm{keV}
+\end{equation*}
+cioè una perdita relativa per giro di $U_0/E \simeq 8,7\times10^{-10}$, che sembra del tutto irrilevante. Non lo è, per due motivi. Il primo è che con un periodo di $\sim10^{-5}$ s un fascio compie circa $10^9$ giri all'ora, e la macchina resta accesa per ore: la perdita va compensata giro per giro dalle cavità a radiofrequenza, che devono restituire al fascio esattamente quei $6$ keV. Il secondo è che quella potenza non svanisce, viene depositata sulle pareti del tubo a vuoto, che in una macchina superconduttrice è raffreddato a pochi kelvin: smaltire calore a quella temperatura è straordinariamente costoso in termini di potenza di raffreddamento, e per LHC l'irraggiamento di sincrotrone è uno dei carichi termici da gestire.
+
+\subsection*{Elettroni di SuperKEKB}
+
+Con $E = 7$ GeV e $m_ec^2 = 0,511$ MeV si ha $\gamma = 1,37\times10^4$, e con $\rho = 480$ m la \eqref{eq:energia_per_giro} dà
+\begin{equation*}
+    U_0 = 0{,}44\ \mathrm{MeV} \qquad , \qquad \frac{U_0}{E} \simeq 6{,}3\times10^{-5}
+\end{equation*}
+Cinque ordini di grandezza peggio che a LHC, pur con un'energia mille volte più piccola. Si noti inoltre che l'anello reale non è una circonferenza ma alterna tratti rettilinei a curve più strette del raggio medio: poiché la \eqref{eq:energia_per_giro} dipende dal raggio di curvatura \emph{locale}, e non da quello medio, il bilancio effettivo peggiora sensibilmente, portando la perdita reale a circa $2,5$ MeV per giro.
