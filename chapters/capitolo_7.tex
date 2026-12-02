@@ -770,3 +770,299 @@ L'apparente contraddizione si spiega osservando che i due confronti tengono fiss
 Il motivo è fisico: a velocità relativistiche la particella è già praticamente a $c$, e una spinta in avanti ne aumenta l'energia ma quasi non ne aumenta la velocità. Confrontare a parità di accelerazione significa in sostanza regalare al caso parallelo una forza $\gamma^2$ volte maggiore senza contarla, ed è per questo che il risultato si rovescia. Poiché in laboratorio si controlla la forza, è la \eqref{eq:potenza_separata_forze} la formula rilevante.\\
 
 Questo ha una conseguenza immediata sulla progettazione degli acceleratori. In un acceleratore circolare le due forze sono entrambe presenti ma hanno ruoli distinti: le cavità a radiofrequenza applicano una forza parallela ed è quella che compie lavoro, mentre i magneti di curvatura applicano una forza perpendicolare che non compie alcun lavoro ma, per la \eqref{eq:potenza_separata_forze}, irraggia $\gamma^2$ volte di più. L'irraggiamento di un anello non è dunque il prezzo dell'accelerazione, ma quello della ricircolazione, che si accetta perché permette di riutilizzare le stesse cavità a ogni giro. Essendo $P \propto m^{-2}$ a parità di forza, il prezzo è trascurabile per i protoni ma non per gli elettroni ad alta energia, ed è il motivo per cui gli acceleratori di protoni sono circolari mentre i collisori $e^+e^-$ di nuova generazione sono lineari.
+
+\section{Irraggiamento nel dominio delle frequenze}
+
+Nella sezione precedente abbiamo trovato una forma esplicita per la potenza irraggiata da una carica in moto e, come detto sopra, questa relazione spiega in modo completo come irraggiano le particelle all'interno degli acceleratori. \\
+Quello degli acceleratori, però, è un moto "semplice" dal punto di vista concettuale: il moto è noto, è periodico e per trovare quanta energia è persa in un giro basta integrare $P$ su un periodo. 
+
+Adesso, invece, consideriamo il caso più complesso di una particella che attraversa la materia e che irradia perché i nuclei la deflettono.\\
+In questo caso la domanda da porsi non è più quanta energia sia stata irraggiata durante il processo, ma a quale frequenza è stata irradiata, perché quello che si misura in laboratorio è uno spettro di fotoni e tutto quello che quei fotoni faranno dopo dipende dalla loro energia, non dall'istante in cui sono stati emessi. Quindi $P(t)$, che è esatta, non serve nella forma che abbiamo adesso. 
+
+Di seguito riporteremo tre passi dell'analisi dell'energia emessa in frequenza: il \emph{caso monocromatico}, che serve come caso basilare, la \emph{decomposizione in frequenza di un moto qualunque} e infine applicheremo quest'ultimo nel \emph{caso coulombiano}.
+
+\subsection{Irraggiamento del dipolo oscillante}
+
+Prima di considerare il caso generale dell'analisi in frequenza dell'energia, studiamo il caso più semplice di una particella oscillante.
+
+Consideriamo una carica che oscilla lungo $\hat{z}$ nel caso di velocità non relativistiche, vale
+\begin{equation}
+    z(t) = z_0 \cos(\omega_0 t) \quad , \quad \mathbf{p}(t) = e z_0 \cos(\omega_0 t) \hat{z}  = p_0 \cos(\omega_0 t) \hat{z}
+\end{equation}
+
+\newpage
+
+Nel limite non relativistico il campo di radiazione dei potenziali di Liénard-Wiechert si riduce a
+\begin{equation}
+    \mathbf{E}_{rad} = \frac{1}{c^2 R} \, \hat{n} \times \left( \hat{n} \times \ddot{\mathbf{p}} \right) \Big|_{t' = t - R/c}
+\end{equation}
+Sfruttando l'identità del doppio prodotto vettoriale e il fatto che $\hat{z} = \cos\theta \, \hat{n} - \sin\theta \, \hat{\theta}$, con $\theta$ misurato a partire dall'asse di oscillazione, si ha
+\begin{equation}
+    \hat{n} \times \left( \hat{n} \times \ddot{\mathbf{p}} \right) = \hat{n} (\hat{n} \cdot \ddot{\mathbf{p}}) - \ddot{\mathbf{p}} = \ddot{p} \left( \cos\theta \, \hat{n} - \hat{z} \right) = \ddot{p} \sin\theta \, \hat{\theta}
+\end{equation}
+e quindi, inserendo $\ddot{p} = -p_0 \omega_0^2 \cos\left[\omega_0 (t - R/c)\right]$,
+\begin{equation}
+    \mathbf{E}_{rad} = - \frac{p_0 \omega_0^2}{c^2 R} \cos\left[\omega_0 \left(t - \frac{R}{c}\right)\right] \sin\theta \; \hat{\theta}
+\end{equation}
+È in questa espressione che si legge la frequenza della radiazione emessa: il campo misurato dall'osservatore è una sinusoide pura di frequenza $\omega_0$, identica a quella del moto a meno del ritardo di fase $R/c$. Il motivo è che $\mathbf{E}_{rad}$ è lineare in $\ddot{\mathbf{p}}$, quindi un'accelerazione monocromatica produce necessariamente un campo monocromatico.
+Si ha quindi che un dipolo che oscilla alla frequenza $\omega_0$ irraggia tutta la sua energia alla sola frequenza $\omega_0$, senza armoniche superiori.
+
+Il campo magnetico di radiazione si ottiene immediatamente come $\mathbf{B}_{rad} = \hat{n} \times \mathbf{E}_{rad}$, e poiché $\hat{n} \times \hat{\theta} = \hat{\varphi}$
+\begin{equation}
+    \mathbf{B}_{rad} = - \frac{p_0 \omega_0^2}{c^2 R} \cos\left[\omega_0 \left(t - \frac{R}{c}\right)\right] \sin\theta \; \hat{\varphi}
+\end{equation}
+Il vettore di Poynting è dunque diretto lungo $\hat{n}$ 
+\begin{equation}
+    \mathbf{S} = \frac{c}{4\pi} \left( \mathbf{E}_{rad} \times \mathbf{B}_{rad} \right) = \frac{p_0^2 \omega_0^4}{4 \pi c^3 R^2} \cos^2\left[\omega_0 \left(t - \frac{R}{c}\right)\right] \sin^2\theta \; \hat{n}
+\end{equation}
+La potenza per unità di angolo solido è allora 
+\begin{equation}
+    \frac{dP}{d\Omega} = \frac{p_0^2 \omega_0^4}{4 \pi c^3} \cos^2\left[\omega_0 \left(t - \frac{R}{c}\right)\right] \sin^2\theta
+\end{equation}
+Mediando nel tempo
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \left\langle \frac{dP}{d\Omega} \right\rangle = \frac{p_0^2 \omega_0^4}{8 \pi c^3} \sin^2\theta
+\end{equation}
+\end{tcolorbox}
+e integrando sull'angolo solido, con $\int \sin^2\theta \, d\Omega = 8\pi/3$, si trova la potenza totale
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \langle P \rangle = \frac{p_0^2 \omega_0^4}{3 c^3}
+\end{equation}
+\end{tcolorbox}
+Da questa relazione si nota immediatamente che, a parità di ampiezza di oscillazione, la potenza irraggiata cresce come la quarta potenza della frequenza.
+
+\subsection{Decomposizione in frequenza di un moto generico}
+
+Consideriamo adesso il caso in cui la carica si muova di un moto generico in regime non relativistico. L'energia irraggiata risulta essere 
+\begin{equation}
+\label{eq:Energia_f_tempo}
+    E = \int_{-\infty}^{+ \infty} P(t) dt = \frac{2e^2}{3c^3} \int_{-\infty}^{+\infty} a^2(t) dt
+\end{equation}
+Tuttavia vogliamo analizzare l'energia in base alla sua frequenza e per far questo si passa nel dominio delle frequenze tramite una trasformata di Fourier 
+\begin{equation}
+    \tilde{a} (\omega) = \int_{-\infty}^{+\infty} a(t) e^{i\omega t} dt
+\end{equation}
+Adesso dobbiamo trovare un modo per esprimere l'integrale in \eqref{eq:Energia_f_tempo} in funzione di $\omega$. Iniziamo scrivendo $a^2 = a\cdot a$ e sostituendo l'antitrasformata a uno solo dei due fattori:
+\begin{equation}
+    \int a^2(t)\,dt = \int dt \  a(t) \ \frac{1}{2\pi}\int d\omega \ \tilde{a}(\omega)e^{-i\omega t} = \frac{1}{2\pi}\int d\omega \ \tilde{a}(\omega)\underbrace{\int dt\ a(t)e^{-i\omega t}}_{=\;\tilde{a}(-\omega)}
+\end{equation}
+Siccome $a(t)$ è reale 
+\begin{equation}
+    \tilde{a}(- \omega) = \int a(t) e^{-i\omega t} dt = \left[ \int a(t) e^{i\omega t} dt \right]^* = \tilde{a}^*(\omega)
+\end{equation}
+Allora sostituendo 
+\begin{equation}
+    \int_{-\infty}^{+\infty} a^2(t) dt = \frac{1}{2\pi} \int_{-\infty}^{+\infty} \tilde{a}(\omega) \tilde{a}^*(\omega) d\omega = \frac{1}{2\pi} \int_{-\infty}^{\infty} |\tilde{a}(\omega)|^2 d\omega 
+\end{equation}
+Quindi possiamo riscrivere la \eqref{eq:Energia_f_tempo} come 
+\begin{equation}
+    E = \frac{2e^2}{6\pi c^3} \int_{-\infty}^{+\infty} |\tilde{a}(\omega)|^2 d\omega
+\end{equation}
+Sfruttando il fatto che l'integrando è pari e identificando l'integrando con la densità spettrale si ottiene
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \frac{dE}{d\omega} = \frac{2e^2}{3\pi c^3} |\tilde{a}(\omega)|^2
+\end{equation}
+\end{tcolorbox}
+Questa quantità rappresenta la densità spettrale dell'energia totale emessa nell'intero evento e specifica come sia ripartita tutta l'energia irraggiata tra le frequenze. In particolare vale 
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \int_{0}^{\infty} \frac{dE}{d\omega}\ d\omega = E_{tot} = \int_{-\infty}^{+\infty} P(t) \ dt
+\end{equation}
+\end{tcolorbox}
+
+\newpage
+
+\subsection*{Effetto bremsstrahlung}
+
+Andiamo ad applicare quanto trovato per un generico moto nel caso in cui la carica sia soggetta a un potenziale coulombiano. 
+
+Consideriamo una particella di carica $ze$ e massa $m$ che passa accanto a un nucleo di carica $Ze$ con parametro d'impatto $b$ e velocità $v$.\\
+Supponiamo, inoltre, di essere in approssimazione d'impulso, che consiste nel calcolare la forza lungo la traiettoria non perturbata. Questa è legittima quando $\Delta v \ll v$ cioè quando il trasferimento di energia è piccolo, che è il caso della grande maggioranza degli urti. 
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=Latex, line width=0.7pt]
+
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (-2.9,2.0);
+    \coordinate (F) at (-2.9,0);
+
+    % assi
+    \draw[->] (-5.0,0) -- (4.6,0) node[below right] {$x$};
+    \draw[->] (0,-0.5) -- (0,3.0) node[left] {$y$};
+
+    % traiettoria non perturbata
+    \draw[->] (-4.7,2.0) -- (4.3,2.0);
+    \node[anchor=south, font=\footnotesize] at (2.7,2.04) {traiettoria non perturbata};
+
+    % parametro d'impatto
+    \draw[dashed, line width=0.5pt] (F) -- (P);
+    \node[anchor=east] at (-2.98,1.0) {$b$};
+
+    % vettore posizione
+    \draw[->, shorten >=2.5pt] (O) -- node[above, pos=0.45, inner sep=3pt] {$R$} (P);
+
+    % angolo
+    \draw[line width=0.5pt] (145.4:0.9) arc[start angle=145.4, end angle=180, radius=0.9];
+    \node at (162:1.22) {$\psi$};
+
+    % velocita
+    \draw[->] (P) -- ++(0.9,0);
+    \node[anchor=south] at (-2.45,2.04) {$\mathbf{v}$};
+
+    % cariche
+    \fill (O) circle (2.2pt);
+    \fill (P) circle (2.2pt);
+    \node[anchor=north west] at (0.10,-0.07) {$Ze$};
+    \node[anchor=north east] at (-3.00,1.94) {$ze$};
+    \node[anchor=south east] at (-2.96,2.10) {$P=(vt,\,b)$};
+
+    \end{tikzpicture}
+    \caption{Geometria dell'urto coulombiano in approssimazione d'impulso.}
+    \label{fig:coulomb}
+\end{figure}
+Sulla carica agisce una forza le cui componenti sono 
+\begin{equation}
+    F_{\perp} = \frac{zZ e^2}{b^2 \left(1 + \frac{v^2 t^2}{b^2}\right)^{3/2}} \quad , \quad  F_{\parallel} = \frac{zZ e^2}{b^2 \left(1 + \frac{v^2 t^2}{b^2}\right)^{3/2}} \cdot \frac{vt}{b}
+\end{equation}
+I cui grafici in funzione del tempo sono in Figura \ref{fig:forze}.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=Latex, line width=0.7pt, x=1.05cm, y=2.5cm]
+
+    % assi
+    \draw[->] (-4.35,0) -- (4.45,0) node[below right] {$vt/b$};
+    \draw[->] (0,-0.58) -- (0,1.18) node[left] {$F$};
+
+    % tacche
+    \foreach \t in {-2,-1,1,2}
+      \draw (\t,0) -- (\t,-0.04) node[below, font=\footnotesize, inner sep=2pt] {$\t$};
+
+    % componente ortogonale
+    \draw[domain=-4:4, samples=241, smooth, variable=\x]
+      plot (\x, {1/((1+\x*\x)^1.5)});
+    \node[anchor=south west] at (0.38,0.90) {$F_\perp$};
+
+    % componente parallela
+    \draw[dashed, dash pattern=on 3pt off 2pt, domain=-4:4, samples=241, smooth, variable=\x]
+      plot (\x, {\x/((1+\x*\x)^1.5)});
+    \node[anchor=north east] at (-0.80,-0.43) {$F_\parallel$};
+
+    \end{tikzpicture}
+    \caption{Componenti della forza coulombiana in funzione del tempo, in unità di $zZe^2/b^2$. }
+    \label{fig:forze}
+\end{figure}
+
+Tuttavia nella nostra analisi andremo a considerare solo la componente ortogonale della forza, in quanto è l'unica che contribuisce in modo rilevante alle basse frequenze. I due contributi si sommano senza interferire, essendo $|\tilde{\mathbf{a}}|^2 = |\tilde{a}_\perp|^2 + |\tilde{a}_\parallel|^2$, ma l'impulso parallelo ha area nulla e dunque $\tilde{a}_\parallel(0) = \Delta v_\parallel = 0$, mentre $\tilde{a}_\perp(0) = \Delta v_\perp \neq 0$: lo spettro longitudinale si annulla proprio dove quello trasverso è massimo, ed è la regione a bassa frequenza a dominare il risultato finale.\footnote{Il calcolo con entrambe le componenti (non svolto a lezione) si trova in \cite{jackson}, §15.2: tenere anche $\tilde{a}_\parallel$ modifica la costante sotto il logaritmo finale, non il suo coefficiente.}
+
+Prima di passare al dominio delle frequenze conviene calcolare la variazione totale di velocità subita dalla particella, che ci servirà in seguito. Integrando la forza trasversa su tutto l'urto
+\begin{equation}
+    m \, \Delta v_{\perp} = \int_{-\infty}^{+\infty} F_{\perp}(t) \, dt = \frac{zZe^2}{b^2} \cdot \frac{b}{v} \int_{-\infty}^{+\infty} \frac{du}{(1+u^2)^{3/2}} = \frac{zZe^2}{bv} \left[ \frac{u}{\sqrt{1+u^2}} \right]_{-\infty}^{+\infty}
+\end{equation}
+dove si è posto $u = vt/b$. Il termine fra parentesi vale $2$, quindi
+\begin{equation}
+\label{eq:deltav}
+    \Delta v_{\perp} = \frac{2zZe^2}{mbv}
+\end{equation}
+Si noti che la stessa operazione sulla componente parallela darebbe $\Delta v_{\parallel} = 0$, coerentemente con quanto detto sopra.
+
+Adesso possiamo iniziare lo studio della radiazione, che in questo caso prende il nome di radiazione di frenamento o, in tedesco, radiazione bremsstrahlung\mkeyword{radiazione bremsstrahlung}.\\
+Ricaviamo $\tilde{a}_{\perp}(\omega)$ facendo la trasformata di Fourier di $a_{\perp}(t) = F_{\perp}(t)/m$
+\begin{equation}
+    \tilde{a}_{\perp}(\omega) = \int_{-\infty}^{+\infty} a_{\perp}(t) e^{i\omega t} dt = \frac{zZe^2}{mb^2} \int_{-\infty}^{+\infty} \frac{e^{i\omega t}}{\left(1 + \frac{v^2 t^2}{b^2}\right)^{3/2}} \, dt
+\end{equation}
+Con la stessa sostituzione di prima, e definendo
+\begin{equation}
+    \xi \equiv \frac{\omega b}{v}
+\end{equation}
+cioè il prodotto fra la frequenza e la durata caratteristica dell'impulso $b/v$, si ottiene
+\begin{equation}
+    \tilde{a}_{\perp}(\omega) = \frac{zZe^2}{mbv} \int_{-\infty}^{+\infty} \frac{e^{i\xi u}}{(1+u^2)^{3/2}} \, du
+\end{equation}
+L'integrale rimasto è una rappresentazione integrale della funzione di Bessel modificata di seconda specie $K_1$: la parte immaginaria dell'esponenziale è dispari in $u$ e non contribuisce, mentre per la parte pari vale
+\begin{equation}
+    \int_{-\infty}^{+\infty} \frac{\cos(\xi u)}{(1+u^2)^{3/2}} \, du = 2\,\xi K_1(\xi)
+\end{equation}
+e dunque, ricordando la \eqref{eq:deltav},
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+\label{eq:atilde}
+    \tilde{a}_{\perp}(\omega) = \frac{2zZe^2}{mbv} \, \xi K_1(\xi) = \Delta v_{\perp} \, \xi K_1(\xi) \quad , \quad \xi = \frac{\omega b}{v}
+\end{equation}
+\end{tcolorbox}
+
+Tutto il contenuto fisico sta nel comportamento della funzione $\xi K_1(\xi)$ nei due regimi. Per $\xi \ll 1$ si ha $K_1(\xi) \simeq 1/\xi$, quindi
+\begin{equation}
+    \tilde{a}_{\perp}(\omega) \xrightarrow[\;\omega \to 0\;]{} \Delta v_{\perp}
+\end{equation}
+che è il teorema di bassa frequenza già anticipato: la componente a frequenza nulla dello spettro è semplicemente il calcio netto ricevuto dalla particella, indipendentemente dalla forma dettagliata della forza. Per $\xi \gg 1$ invece $K_1(\xi) \simeq \sqrt{\pi/2\xi} \; e^{-\xi}$, da cui
+\begin{equation}
+    \tilde{a}_{\perp}(\omega) \simeq \Delta v_{\perp} \sqrt{\frac{\pi \xi}{2}} \; e^{-\xi} \xrightarrow[\;\omega \to \infty\;]{} 0
+\end{equation}
+cioè lo spettro crolla esponenzialmente. Il motivo è che per $\omega \gg v/b$ l'esponenziale $e^{i\omega t}$ oscilla molte volte nel tempo in cui l'accelerazione è apprezzabilmente diversa da zero, e l'integrale si media a zero: un impulso di durata $\tau \simeq b/v$ non può contenere frequenze molto maggiori di $1/\tau$.
+
+Poiché la funzione vale essenzialmente $1$ al di sotto della soglia e si annulla al di sopra, nel seguito la approssimeremo con un gradino
+\begin{equation}
+\label{eq:gradino}
+    \left[ \xi K_1(\xi) \right]^2 \simeq \Theta\!\left(1 - \frac{\omega b}{v}\right)
+\end{equation}
+approssimazione che renderà elementare l'integrazione sui parametri d'impatto.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=Latex, x=1.05cm, y=2.4cm,
+        ax/.style={line width=0.6pt,->},
+        fn/.style={line width=0.9pt}]
+
+    % ---------- funzione esatta ----------
+    \begin{scope}
+      \draw[ax] (0,0) -- (4.75,0) node[below right, inner sep=2pt] {$\xi$};
+      \draw[ax] (0,0) -- (0,1.28);
+      \draw[line width=0.6pt] (0,1) -- (-0.12,1) node[left, font=\footnotesize, inner sep=2pt] {$1$};
+      \draw[line width=0.6pt] (1,0) -- (1,-0.035) node[below, font=\footnotesize, inner sep=2pt] {$1$};
+      \draw[dotted, line width=0.6pt] (1,0) -- (1,1.05);
+      \draw[fn, smooth] plot coordinates {
+        (0.000,1.0000) (0.150,0.9716) (0.225,0.9462) (0.300,0.9168) (0.375,0.8848) (0.450,0.8512)
+        (0.525,0.8166) (0.600,0.7817) (0.675,0.7468) (0.750,0.7122) (0.825,0.6782) (0.900,0.6449)
+        (0.975,0.6125) (1.050,0.5811) (1.125,0.5507) (1.200,0.5215) (1.400,0.4492) (1.607,0.3829)
+        (1.814,0.3250) (2.021,0.2749) (2.229,0.2318) (2.436,0.1950) (2.643,0.1637) (2.850,0.1371)
+        (3.057,0.1147) (3.264,0.0957) (3.471,0.0798) (3.679,0.0665) (3.886,0.0553) (4.093,0.0460)
+        (4.300,0.0382) (4.500,0.0317)};
+      \node at (2.4,1.45) {$\xi K_1(\xi)$};
+    \end{scope}
+
+    % ---------- approssimazione a gradino ----------
+    \begin{scope}[xshift=6.3cm]
+      \draw[ax] (0,0) -- (4.75,0) node[below right, inner sep=2pt] {$\xi$};
+      \draw[ax] (0,0) -- (0,1.28);
+      \draw[line width=0.6pt] (0,1) -- (-0.12,1) node[left, font=\footnotesize, inner sep=2pt] {$1$};
+      \draw[line width=0.6pt] (1,0) -- (1,-0.035) node[below, font=\footnotesize, inner sep=2pt] {$1$};
+      \draw[fn] (0,1) -- (1,1) -- (1,0) -- (4.5,0);
+      \node at (2.4,1.45) {$\Theta(1-\xi)$};
+    \end{scope}
+
+    \end{tikzpicture}
+    \caption{La funzione $\xi K_1(\xi)$, con $\xi = \omega b/v$, e la sua approssimazione a gradino.}
+    \label{fig:bessel}
+\end{figure}
+
+Possiamo finalmente calcolare lo spettro. Inserendo la \eqref{eq:atilde} con l'approssimazione \eqref{eq:gradino} nella relazione generale per $dE/d\omega$ si ottiene l'energia irraggiata in un singolo urto a parametro d'impatto $b$
+\begin{equation}
+\label{eq:spettro_b}
+    \frac{dE}{d\omega}\bigg|_{b} = \frac{2z^2e^2}{3\pi c^3} \bigl| \tilde{a}_{\perp}(\omega) \bigr|^2 = \frac{8 \, z^4 Z^2 e^6}{3\pi \, m^2 b^2 v^2 c^3} \; \Theta\!\left(1 - \frac{\omega b}{v}\right)
+\end{equation}
+Si osservi la potenza con cui entrano le due cariche: un fattore $z^2$ proviene dalla formula di Larmor, cioè dalla carica che \emph{irraggia}, mentre un fattore $(zZ)^2$ proviene dalla forza, cioè dall'\emph{interazione}. Il risultato complessivo $z^4Z^2$ non è dunque simmetrico nelle due cariche.
+
+È utile riscrivere il risultato introducendo il raggio classico della particella incidente e la costante di struttura fine
+\begin{equation}
+    r_e = \frac{e^2}{mc^2} \quad , \quad \alpha = \frac{e^2}{\hbar c}
+\end{equation}
+dove $m$ è la massa del proiettile, così che $e^6/(m^2c^3) = \alpha \hbar c^2 r_e^2$. Si ottiene
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+\label{eq:Ib}
+    I(b) \equiv \frac{dE}{d\omega}\bigg|_{b} = \frac{8}{3\pi} \, z^4 Z^2 \, \frac{\alpha \hbar c^2 r_e^2}{b^2 v^2} \; \Theta\!\left(1 - \frac{\omega b}{v}\right)
+\end{equation}
+\end{tcolorbox}

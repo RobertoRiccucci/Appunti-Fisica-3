@@ -27,7 +27,7 @@ Gli appunti sono divisi in due parti.
 | 4. Effetto tunnel e decadimento $\alpha$| Legge di Geiger-Nuttall, Barriera Coulombiana, Modello di Gamow|
 | 5. Reazioni nucleari| Tipi di reazioni nucleari, Cross section di reazione|
 | 6. Raggio nucleare| Distribuzione della carica nucleare|
-| 7. Interazione di particelle cariche con materia| Formalismo relativistico, Campo elettrico di una carica in moto, Radiazione di una carica accelerata, Potenziali di Liénard-Wiechert|
+| 7. Interazione di particelle cariche con materia| Formalismo relativistico, Campo elettrico di una carica in moto, Radiazione di una carica accelerata, Potenziali di Liénard-Wiechert, Irraggiamento nel dominio delle frequenze|
 
 ### Esercitazioni
 
@@ -38,7 +38,8 @@ Negli appunti non sono presenti esercizi svolti a parte, ma sono riportate tutte
 | I. Datazione | Datazione con U–Pb, datazione con ¹⁴C |
 | II. Energia nei decadimenti | Decadimento a 2 corpi, decadimento a 3 corpi |
 |III. Vita media di un protone| Attività del corpo umano, Conteggio dei decadimenti, Super-Kamiokande|
-|IV. Mirror Nuceli|Differenza di energia di legame, Stima del raggio nucleare|
+|IV. Mirror Nuceli| Differenza di energia di legame, Stima del raggio nucleare|
+|V. Perdite per irraggiamento negli acceleratori| Acceleratore lineare, Acceleratore circolare, Due esempi|
 
 > Il lavoro è in corso: nuovi capitoli verranno aggiunti durante l'anno.
 
