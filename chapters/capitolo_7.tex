@@ -779,7 +779,8 @@ Quello degli acceleratori, però, è un moto "semplice" dal punto di vista conce
 Adesso, invece, consideriamo il caso più complesso di una particella che attraversa la materia e che irradia perché i nuclei la deflettono.\\
 In questo caso la domanda da porsi non è più quanta energia sia stata irraggiata durante il processo, ma a quale frequenza è stata irradiata, perché quello che si misura in laboratorio è uno spettro di fotoni e tutto quello che quei fotoni faranno dopo dipende dalla loro energia, non dall'istante in cui sono stati emessi. Quindi $P(t)$, che è esatta, non serve nella forma che abbiamo adesso. 
 
-Di seguito riporteremo tre passi dell'analisi dell'energia emessa in frequenza: il \emph{caso monocromatico}, che serve come caso basilare, la \emph{decomposizione in frequenza di un moto qualunque} e infine applicheremo quest'ultimo nel \emph{caso coulombiano}.
+Di seguito riporteremo tre passi dell'analisi dell'energia emessa in frequenza: il \emph{caso monocromatico}, che serve come caso basilare, la \emph{decomposizione in frequenza di un moto qualunque} e infine applicheremo quest'ultimo nel \emph{caso coulombiano}. \\
+Andremo poi ad applicare quanto trovato per modellizzare casi fisicamente interessanti. 
 
 \subsection{Irraggiamento del dipolo oscillante}
 
@@ -866,7 +867,8 @@ Sfruttando il fatto che l'integrando è pari e identificando l'integrando con la
     \frac{dE}{d\omega} = \frac{2e^2}{3\pi c^3} |\tilde{a}(\omega)|^2
 \end{equation}
 \end{tcolorbox}
-Questa quantità rappresenta la densità spettrale dell'energia totale emessa nell'intero evento e specifica come sia ripartita tutta l'energia irraggiata tra le frequenze. In particolare vale 
+Questa quantità rappresenta la densità spettrale dell'energia totale emessa nell'intero evento e specifica come sia ripartita tutta l'energia irraggiata tra le frequenze. \\
+In particolare vale 
 \begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
 \begin{equation}
     \int_{0}^{\infty} \frac{dE}{d\omega}\ d\omega = E_{tot} = \int_{-\infty}^{+\infty} P(t) \ dt
@@ -1066,3 +1068,85 @@ dove $m$ è la massa del proiettile, così che $e^6/(m^2c^3) = \alpha \hbar c^2 
     I(b) \equiv \frac{dE}{d\omega}\bigg|_{b} = \frac{8}{3\pi} \, z^4 Z^2 \, \frac{\alpha \hbar c^2 r_e^2}{b^2 v^2} \; \Theta\!\left(1 - \frac{\omega b}{v}\right)
 \end{equation}
 \end{tcolorbox}
+
+\newpage
+
+\section{Perdite per irraggiamento nella materia}
+
+Nella sezione precedente abbiamo trovato una forma esplicita per la densità spettrale di emissione dell'energia nel caso di radiazione bremsstrahlung, questa descrive come una particella incidente irradia sotto l'azione di una \emph{singola} carica $Ze$.\\
+Adesso passiamo al caso generale, supponiamo che la carica attraversi un blocco di materia in cui si hanno $n$ centri diffusori per unità di volume. 
+
+Come prima cosa fissiamo dei limiti sul parametro di impatto tali per cui continui a valere l'approssimazione di impulso e quindi la \eqref{eq:Ib}\footnote{A prima vista ridursi a questa approssimazione sembra una forzatura per applicare quanto trovato sopra anche a questo caso, tuttavia è possibile dimostrare che la perdita di energia per irraggiamento non è dominata da pochi urti che deviano in modo considerevole la particella ed è quindi lecito considerare solo i contributi dovuti agli urti in approssimazione di impulso.}. La presenza della theta di Heaviside ci impone che $\omega < v/b$, quindi 
+\begin{equation}
+    b_{\text{max}} = \frac{v}{\omega}
+\end{equation}
+Per il limite inferiore il ragionamento è diverso: l'approssimazione d'impulso presuppone che la traiettoria sia poco perturbata, e cade quando l'energia potenziale coulombiana al perielio diventa paragonabile all'energia cinetica,
+\begin{equation}
+    \frac{1}{2}mv^2 \simeq \frac{zZe^2}{b} \qquad\Longrightarrow\qquad b_{\text{min}} \simeq \frac{2zZe^2}{mv^2}
+\end{equation}
+
+In uno spessore $dx$ con $n$ centri diffusori per unità di volume, il numero di nuclei incontrati con parametro di impatto fra $b$ e $b + db$ è il contenuto di una corona circolare
+\begin{equation}
+    dN = n\,2\pi b\,db\,dx
+\end{equation}
+Sommando su tutti i parametri d'impatto 
+\begin{equation}
+\label{eq:energia_persa_cammino_omega}
+    \frac{dE}{d\omega\,dx} = \frac{8}{3\pi}z^4Z^2\frac{\alpha\hbar c^2r_e^2}{v^2}\,n\,2\pi\!\!\int_{b_{min}}^{b_{max}}\!\frac{db}{b} = \frac{16}{3}\,n\,z^4Z^2\frac{\alpha\hbar c^2r_e^2}{v^2}\,\ln\frac{b_{\text{max}}}{b_{\text{min}}}
+\end{equation}
+
+In realtà questa forma non è del tutto corretta. Scritto così, $b_{\text{max}} = v/\omega$ dipende da $\omega$, quindi il logaritmo dipende da $\omega$ e lo spettro non è esattamente piatto, tuttavia $b_{\text{max}}$ non è davvero $v/\omega$. Il nucleo è circondato dai suoi elettroni atomici, che ne schermano la carica: oltre il raggio atomico $a\sim a_0Z^{-1/3}$ la particella incidente non vede più $Ze$ ma un atomo neutro, e la forza svanisce. Quindi il vero limite superiore è il minore fra $v/\omega$ e $a$. Ad alta energia $v/\omega$ supera $a$ praticamente per tutto lo spettro, si entra nel regime di schermaggio completo, e il taglio è fissato dall'atomo, non dalla cinematica. Il logaritmo diventa allora una costante caratteristica del materiale,
+\begin{equation}
+   \ln\frac{b_{\text{max}}}{b_{\text{min}}} \;\longrightarrow\; \ln\frac{192}{Z^{1/3}} 
+\end{equation}
+
+Adesso possiamo integrare \eqref{eq:energia_persa_cammino_omega} su tutte le frequenze per avere la perdita totale per unità di cammino 
+\begin{equation}
+\label{eq:integrale_dE}
+    - \frac{dE}{dx} = \int_{0}^{\omega_{\text{max}}} \frac{dE}{d\omega dx} d\omega 
+\end{equation}
+Prima, però, dobbiamo determinare $\omega_{\text{max}}$. L'energia a frequenza $\omega$ è ceduta in quanti di energia $\hbar \omega$ e un singolo quanto non può portare via più di tutta l'energia che la particella possiede, dunque 
+\begin{equation}
+    \hbar \omega_{\text{max}} = E \quad \implies \quad \omega_{\text{max}} = \frac{E}{\hbar}
+\end{equation}
+Adesso possiamo sostituire e svolgere \eqref{eq:integrale_dE} da cui, notando che l'integrando non dipende da $\omega$, si ottiene
+\begin{equation}
+    -\frac{dE}{dx} = \frac{16}{3}\,n\,z^4Z^2\,\frac{\alpha c^2 r_e^2}{v^2}\,\ln\!\left(\frac{192}{Z^{1/3}}\right) E
+\end{equation}
+Possiamo scrivere in maniera più compatta questa relazione definendo la lunghezza di radiazione $X_0$\mkeyword{lunghezza di radiazione} come 
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \frac{1}{X_0} = \frac{16}{3}\,n\,z^4Z^2\,\frac{\alpha c^2r_e^2}{v^2}\,\ln\!\left(\frac{192}{Z^{1/3}}\right)
+\end{equation}
+\end{tcolorbox}
+Per elettroni ($z=1$) in regime ultrarelativistico ($v\to c$) il fattore $z^4c^2/v^2$ vale $1$, e $X_0$ resta funzione del solo materiale. In questo modo 
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \frac{dE}{dx} = -\frac{E}{X_0} \qquad\Longrightarrow\qquad E(x) = E_0\,e^{-x/X_0}
+\end{equation}
+\end{tcolorbox}
+Cioè l'energia della particella decade esponenzialmente nello spazio e ha come lunghezza caratteristica la lunghezza di radiazione. 
+
+\subsection{Lunghezza di radiazione normalizzata}
+
+Guardando come abbiamo definito la lunghezza di radiazione si nota che l'unica dipendenza dalla densità del materiale sta in $n$. Scrivendo $n = \rho N_A/A$
+\begin{equation}
+    \frac{1}{X_0} = \frac{16}{3}\,\frac{Z^2}{A}\,\alpha c^2 N_A\,\rho\,\frac{z^4r_e^2}{v^2}\,\ln\!\left(\frac{192}{Z^{1/3}}\right)
+\end{equation}
+si vede che $\rho X_0$ non dipende dalla densità. Conviene quindi definire la lunghezza di radiazione normalizzata\mkeyword{lunghezza di radiazione normalizzata} $X_0' = \rho X_0$, misurata in g/cm², che è una proprietà della sostanza e non del campione.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{@{}lcccccccc@{}}
+    \toprule
+     & Aria & H$_2$O & C & Si & Al & Fe & Cu & Pb \\
+    \midrule
+    $\rho$ (g/cm$^3$) & $1.2\cdot10^{-3}$ & $1.00$ & $2.27$ & $2.33$ & $2.70$ & $7.87$ & $8.96$ & $11.35$ \\
+    $X_0'$ (g/cm$^2$)  & $36.6$ & $36.1$ & $42.7$ & $21.8$ & $24.0$ & $13.8$ & $12.9$ & $6.37$ \\
+    $X_0$ (cm)        & $3.0\cdot10^{4}$ & $36.1$ & $18.8$ & $9.4$ & $8.9$ & $1.76$ & $1.44$ & $0.56$ \\
+    $100\,A/Z^2$      & --- & --- & $33$ & $14$ & $16$ & $8.3$ & $7.6$ & $3.1$ \\
+    \bottomrule
+    \end{tabular}
+    \caption{Lunghezza di radiazione per alcuni materiali. I valori di $X_0$ in g/cm$^2$ sono quelli tabulati dal PDG; quelli in cm si ottengono dividendo per la densità. L'ultima riga mostra lo scaling atteso $X_0 \propto A/Z^2$.}
+    \label{tab:X0}
+\end{table}
