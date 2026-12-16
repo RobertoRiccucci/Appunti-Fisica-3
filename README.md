@@ -1,5 +1,9 @@
 # Appunti di Fisica 3
 
+```
+Attenzione: Ultimamente gli appunti non sono stati aggiornati, le ultime lezioni saranno aggiunte dal 20 Dicembre in poi
+```
+
 Appunti del corso di **Fisica 3** tenuto dal prof. Giovanni Signorelli all'Università di Pisa, scritti in LaTeX.
 Il contenuto segue il programma svolto nell'anno accademico 2026/2027, per cui non è garantito che rimanga valido anche per gli anni successivi.
 
