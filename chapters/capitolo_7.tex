@@ -608,7 +608,7 @@ Nel caso di nostro interesse il campo elettrico risulta essere \eqref{eq:campi_r
     [\mathbf{S} \cdot \hat{\mathbf{n}}]_{\text{rit}} = \frac{e^2}{4\pi c} \left[ \frac{1}{R^2} \left| \frac{\hat{\mathbf{n}} \times \left\{ (\hat{\mathbf{n}}- \boldsymbol{\beta}) \times \dot{\boldsymbol{\beta}} \right\}}{(1 - \boldsymbol{\beta} \cdot \hat{\mathbf{n}})^3} \right|^2 \right]_{\text{rit}}
 \end{equation}
 È evidente che sono presenti due tipi di effetti relativistici. Uno è l'effetto della particolare relazione spaziale fra $\boldsymbol{\beta}$ e $\dot{\boldsymbol{\beta}}$, che determinerà i dettagli della distribuzione angolare, l'altro è un effetto relativistico generale, dovuto alla trasformazione dal sistema di riferimento solidale con la particella a quello dell'osservatore e che si manifesta con la presenza dei fattori $(1 - \boldsymbol{\beta} \cdot \hat{\mathbf{n}})$ nel denominatore.\\
-Nella \eqref{eq:vettore_Poynting_interessante} il prodotto $\mathbf{S} \cdot \hat{\mathbf{n}}$ è l'energia per unità di superficie e per unità di tempo (rivelata in un punto> di osservazione al tempo $t$) della radiazione emessa da una carica nell'istante $t' = t - R(t')/c$. Se vogliamo calcolare l'energia irradiata in un periodo di accelerazione finito, diciamo da $t' = T_1$ a $t' = T_2$, scriviamo 
+Nella \eqref{eq:vettore_Poynting_interessante} il prodotto $\mathbf{S} \cdot \hat{\mathbf{n}}$ è l'energia per unità di superficie e per unità di tempo (rivelata in un punto di osservazione al tempo $t$) della radiazione emessa da una carica nell'istante $t' = t - R(t')/c$. Se vogliamo calcolare l'energia irradiata in un periodo di accelerazione finito, diciamo da $t' = T_1$ a $t' = T_2$, scriviamo 
 \begin{equation}
     E = \int_{t = T_1 + [R(T_1)/c]}^{t = T_2 + [R(T_2)/c]} [\mathbf{S} \cdot \hat{\mathbf{n}}]_{\text{rit}} \ dt
 \end{equation}
@@ -1071,9 +1071,101 @@ dove $m$ è la massa del proiettile, così che $e^6/(m^2c^3) = \alpha \hbar c^2 
 
 \newpage
 
+\section{Radiazione di una carica in un campo magnetico}
+
+Adesso abbiamo sviluppato tutta la teoria necessaria per analizzare in modo completo come irradia un generico sistema fisico in cui sono presenti cariche che si muovono in regime relativistico. Iniziamo analizzando il caso di una particella immersa in un campo magnetico. \\
+
+Sappiamo che, in generale, per una carica soggetta a un campo elettromagnetico vale 
+\begin{equation}
+    \frac{d\mathbf{p}}{dt} = e \mathbf{E} + \frac{e}{mc }\mathbf{p}\times \mathbf{B}
+\end{equation}
+Tuttavia questa relazione non è manifestamente covariante e quindi per trattare un problema in cui la carica si muove in regime relativistico dovremo trovarne una forma generalizzata. Il metodo che useremo per far questo consisterà nello scrivere la forma covariante più generale e fissare le costanti imponendo limiti noti.\\
+Il primo requisito è che entrambi i membri siano quadrivettori. A sinistra scriveremo quindi la derivata del quadrimpulso rispetto al tempo proprio, che è uno scalare:
+\begin{equation}
+    \frac{dp^\mu}{d\tau} \quad , \quad p^\mu = \left(\frac{\mathcal{E}}{c}, \mathbf{p}\right) \quad , \quad p_\mu = \left(\frac{\mathcal{E}}{c}, -\mathbf{p}\right)
+\end{equation}
+A destra dobbiamo costruire un quadrivettore a partire dal campo e dal quadrimpulso. Imponiamo che la forza sia lineare nel campo, come lo è la forza di Lorentz, e lineare in $p$, dato che la dipendenza dalla velocità è lineare. Dobbiamo quindi contrarre $p_\nu$ con un tensore di rango due costruito linearmente a partire dal campo elettromagnetico: di tali tensori ne esistono soltanto due, il tensore del campo e il suo duale
+\begin{equation}
+    F^{\mu\nu} \quad , \quad \mathcal{F}^{\mu\nu} = \frac{1}{2}\varepsilon^{\mu\nu\alpha\beta}F_{\alpha\beta}
+\end{equation}
+dove ricordiamo che le componenti del primo sono
+\begin{equation}
+    F^{0i} = -E^i \quad , \quad F^{ij} = -\varepsilon^{ijk}B^k
+\end{equation}
+mentre il duale si ottiene dalle stesse espressioni con la sostituzione $\mathbf{E}\to\mathbf{B}$, $\mathbf{B}\to-\mathbf{E}$. La forma più generale compatibile con le nostre richieste è dunque
+\begin{equation}
+\label{eq:ansatz}
+    \frac{dp^\mu}{d\tau} = a F^{\mu\nu}p_\nu + b \mathcal{F}^{\mu\nu}p_\nu
+\end{equation}
+con $a$ e $b$ due costanti da determinare. 
+
+Scriviamo esplicitamente la parte spaziale del secondo termine. Usando $\mathcal{F}^{i0} = B^i$ e $\mathcal{F}^{ij} = \varepsilon^{ijk}E^k$, e ricordando che $p_j = -p^j$,
+\begin{equation}
+    b \mathcal{F}^{i\nu}p_\nu = b \left[B^i\frac{\mathcal{E}}{c} - (\mathbf{p}\times\mathbf{E})^i\right]
+\end{equation}
+cioè, a meno di costanti, una forza proporzionale a $\mathbf{B} - \boldsymbol{\beta}\times\mathbf{E}$.
+Si può osservare che $\mathcal{F}^{\mu\nu}$ contiene il tensore di Levi-Civita ed è dunque uno pseudotensore: il termine $b$ violerebbe la parità, cosa che l'elettromagnetismo non fa, pertanto 
+\begin{equation}
+    b = 0
+\end{equation}
+
+Per fissare $a$ basta considerare il caso più semplice, $\mathbf{B} = 0$, e la componente spaziale della \eqref{eq:ansatz}. Il termine con $F^{ij}$ si annulla e resta
+\begin{equation}
+    \frac{dp^i}{d\tau} = a F^{i0}p_0 = a E^i \frac{\mathcal{E}}{c}
+\end{equation}
+dove si è usato $F^{i0} = +E^i$ per l'antisimmetria. Passando al tempo di laboratorio con $d\tau = dt/\gamma$ e sostituendo $\mathcal{E} = \gamma m c^2$,
+\begin{equation}
+    \frac{dp^i}{dt} = \frac{1}{\gamma} a E^i \frac{\gamma m c^2}{c} = a mc E^i
+\end{equation}
+che coincide con $d\mathbf{p}/dt = e\mathbf{E}$ se e solo se $amc = e$. Si ottiene dunque la forma covariante cercata
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+\label{eq:lorentz_covariante}
+    \frac{dp^\mu}{d\tau} = \frac{e}{mc}\,F^{\mu\nu}p_\nu
+\end{equation}
+\end{tcolorbox}
+
+Vale la pena osservare che abbiamo fissato $a$ usando le sole componenti spaziali, quindi la componente temporale della \eqref{eq:lorentz_covariante} è una predizione e non un'imposizione. Esplicitandola,
+\begin{equation}
+    \frac{dp^0}{d\tau} = \frac{e}{mc}F^{0i}p_i = \frac{e}{mc}\left(-E^i\right)\left(-p^i\right) = \frac{e}{mc}\,\mathbf{E}\cdot\mathbf{p}
+\end{equation}
+da cui, con $p^0 = \mathcal{E}/c$ e $\mathbf{p} = \gamma m \mathbf{v}$,
+\begin{equation}
+    \frac{d\mathcal{E}}{dt} = e\,\mathbf{E}\cdot\mathbf{v}
+\end{equation}
+Ritroviamo il teorema dell'energia cinetica, e soprattutto osserviamo che $\mathbf{B}$ non compare: il campo magnetico non compie lavoro. Questo risultato ci servirà immediatamente nel seguito.\\
+
+Riduciamoci adesso al caso in cui la particella si muova solo in un campo magnetico (cioè imponiamo $\mathbf{E} = 0$). Si ha 
+\begin{equation}
+    \frac{dp^i}{d\tau} = \frac{e}{mc} F^{ij} p_j = \frac{e}{mc} (-\varepsilon^{ijk} B^k)(- p^j) = \frac{e}{mc} (\mathbf{p} \times \mathbf{B})^i
+\end{equation}
+Quindi nel tempo del laboratorio si ha
+\begin{equation}
+    \frac{d\mathbf{p}}{dt} = \frac{e}{\gamma m c} \mathbf{p} \times \mathbf{B}
+\end{equation}
+Dato che $\mathbf{B}$ non compie lavoro, il modulo $|\mathbf{p}|$ è costante e $\gamma$ è una costante del moto. icordando che un vettore di modulo costante che ruota rigidamente obbedisce a $d\mathbf s/dt = \boldsymbol\omega\times\mathbf s$, riscriviamo:
+\begin{equation}
+    \frac{d\mathbf{p}}{dt} = - \frac{e \mathbf{B}}{\gamma m c} \times \mathbf{p} \equiv \boldsymbol{\omega} \times \mathbf{p}
+\end{equation}
+da cui 
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \boldsymbol{\omega} = - \frac{e \mathbf{B}}{\gamma m c}
+\end{equation}
+\end{tcolorbox}
+Si noti in particolare la dipendenza della frequenza dalla velocità della particella (a causa della presenza di $\gamma$ a denominatore), la quale era assente nel caso non relativistico. 
+
+% Aggiungere parte su potenza irradiata
+
+\subsection{Ciclotrone}
+
+\subsection{Sincrotrone}
+
+\newpage
+
 \section{Perdite per irraggiamento nella materia}
 
-Nella sezione precedente abbiamo trovato una forma esplicita per la densità spettrale di emissione dell'energia nel caso di radiazione bremsstrahlung, questa descrive come una particella incidente irradia sotto l'azione di una \emph{singola} carica $Ze$.\\
+Due sezioni fa sezione è stata trovata una forma esplicita per la densità spettrale di emissione dell'energia nel caso di radiazione bremsstrahlung, questa descrive come una particella incidente irradia sotto l'azione di una \emph{singola} carica $Ze$.\\
 Adesso passiamo al caso generale, supponiamo che la carica attraversi un blocco di materia in cui si hanno $n$ centri diffusori per unità di volume. 
 
 Come prima cosa fissiamo dei limiti sul parametro di impatto tali per cui continui a valere l'approssimazione di impulso e quindi la \eqref{eq:Ib}\footnote{A prima vista ridursi a questa approssimazione sembra una forzatura per applicare quanto trovato sopra anche a questo caso, tuttavia è possibile dimostrare che la perdita di energia per irraggiamento non è dominata da pochi urti che deviano in modo considerevole la particella ed è quindi lecito considerare solo i contributi dovuti agli urti in approssimazione di impulso.}. La presenza della theta di Heaviside ci impone che $\omega < v/b$, quindi 
