@@ -178,6 +178,13 @@
 \setlength{\parindent}{0.8em}  % rientro tradizionale
 \setlength{\parskip}{0.25em}   % piccolo spazio extra tra paragrafi
 
+% Dopo un tcolorbox il testo prosegue senza rientro, come dopo un'equazione.
+% Se dopo il box c'è una riga vuota, il paragrafo successivo è rientrato normalmente.
+\makeatletter
+\newcommand{\tcb@noindent@next}{\everypar{{\setbox\z@\lastbox}\everypar{}}}
+\AfterEndEnvironment{tcolorbox}{\@ifnextchar\par{}{\tcb@noindent@next}}
+\makeatother
+
 %----------- COMANDI AGGIUNTIVI -----------
 % --- Comando per vettori colonna di lunghezza variabile ---
 

@@ -1153,19 +1153,243 @@ da cui
     \boldsymbol{\omega} = - \frac{e \mathbf{B}}{\gamma m c}
 \end{equation}
 \end{tcolorbox}
-Si noti in particolare la dipendenza della frequenza dalla velocità della particella (a causa della presenza di $\gamma$ a denominatore), la quale era assente nel caso non relativistico. 
+Si noti in particolare la dipendenza della frequenza dalla velocità della particella (a causa della presenza di $\gamma$ a denominatore), la quale era assente nel caso non relativistico.
 
-% Aggiungere parte su potenza irradiata
+Adesso studiamo la potenza irraggiata in questo caso, applicando la \eqref{eq:potenza_separata}. Dato che il modulo della velocità rimane costante si ha $a_{\parallel} = 0$ e quindi sopravvive solo la componenete ortogonale dell'accelerazione 
+\begin{equation*}
+    |a_{\perp}| = \frac{v^2}{R} = v \omega = \frac{evB}{\gamma m c}
+\end{equation*}
+Sostituendo e sfruttando il fatto che $\gamma = \mathcal{E}/mc^2$ si ha
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    P = \frac{2}{3} \frac{e^4}{m^4 c^7} \mathcal{E}^2 \beta^2 B^2
+\end{equation}
+\end{tcolorbox}
+In particolare si noti l'equazione differenziale che regola la perdita di energia:
+\begin{equation}
+    - \frac{d\mathcal{E}}{dt} = k \mathcal{E}^2 \quad , \quad k = \frac{2}{3} \frac{e^4}{m^4 c^7} \beta^2 B^2 
+\end{equation}
+la cui soluzione è del tipo 
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \mathcal{E}(t) = \frac{\mathcal{E}_0}{1+k\mathcal{E}_0t}
+\end{equation}
+\end{tcolorbox}
+
+Vediamo come le correzzioni in regime relativistico influenzano l'efficacia e l'effetto di alcuni strumenti. 
 
 \subsection{Ciclotrone}
 
+Un ciclotrone\mkeyword{ciclotrone} è una macchina per accelerare fasci di particelle elettricamente cariche (in particolare, ioni leggeri) utilizzando un campo elettrico ad alta frequenza ed alta tensione in associazione con un campo magnetico perpendicolare al piano di movimento delle particelle cariche.\\
+Un ciclotrone classico ha una struttura compatta, simile a un grande cilindro metallico appiattito inserito tra i poli di un potente elettromagnete.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=Latex, x=0.65cm, y=0.65cm,
+        dee/.style={line width=0.8pt},
+        fn/.style={line width=0.75pt},
+        thin/.style={line width=0.4pt}]
+
+    % duanti
+    \draw[dee] (0.18,-3.295) -- (0.18,3.295) arc[start angle=87.0, end angle=-87.0, radius=3.3] -- cycle;
+    \draw[dee] (-0.18,3.295) -- (-0.18,-3.295) arc[start angle=267.0, end angle=93.0, radius=3.3] -- cycle;
+
+    % campo magnetico entrante
+    \foreach \a in {45,135,225,315} \node at (\a:2.95) {$\otimes$};
+    \node[anchor=west, inner sep=3pt] at (2.22,2.02) {$\mathbf{B}$};
+
+    % traiettoria
+    \draw[fn, postaction={decorate, decoration={markings,
+            mark=at position 0.80 with {\arrow{Latex[length=2.2mm]}}}}]
+      (0,-0.6583) arc[start angle=-90, end angle=90,  radius=1.0000]
+                  arc[start angle=90,  end angle=270, radius=1.4142]
+                  arc[start angle=-90, end angle=90,  radius=1.7321]
+                  arc[start angle=90,  end angle=270, radius=2.0000]
+                  arc[start angle=-90, end angle=90,  radius=2.2361]
+                  arc[start angle=90,  end angle=270, radius=2.4495];
+    \fill (0,-0.6583) circle (2.2pt);
+
+    % generatore a radiofrequenza
+    \draw[thin] (-1.10,3.115) -- (-1.10,4.25) -- (-0.33,4.25);
+    \draw[thin] ( 1.10,3.115) -- ( 1.10,4.25) -- ( 0.33,4.25);
+    \draw[thin] (0,4.25) circle (0.33);
+    \node at (0,4.25) {$\sim$};
+    \node[anchor=west, inner sep=3pt] at (0.40,4.25) {RF};
+
+    % estrazione
+    \draw[->, line width=0.75pt] (3.35,0) -- (4.45,0);
+    \node[anchor=south, font=\small] at (3.95,0.08) {fascio estratto};
+
+    % etichette
+    \draw[thin] (0,-3.38) -- (0.85,-3.92);
+    \node[anchor=west, font=\small, inner sep=2pt] at (0.85,-3.92) {gap acceleratore};
+    \draw[thin] (-0.10,-0.70) -- (-1.55,-3.92);
+    \node[anchor=east, font=\small, inner sep=2pt] at (-1.55,-3.92) {sorgente};
+
+    \end{tikzpicture}
+    \caption{Schema di un ciclotrone}
+    \label{fig:ciclotrone}
+\end{figure}
+La macchina è fatta di due elettrodi cavi a forma di D immersi in un campo magnetico uniforme, separati da un gap. Dentro le D non c'è campo elettrico quindi la particella percorre semplicemente una semicirconferenza. Tutta l'accelerazione avviene nel gap, dove c'è un campo elettrico alternato: la particella riceve un calcio ogni volta che lo attraversa, purché il campo abbia il segno giusto proprio in quell'istante.\\
+Perché questo funzioni, la radiofrequenza deve invertirsi esattamente con la cadenza con cui la particella arriva al gap. Questo avviene in regime non relativistico in quanto
+\begin{equation*}
+    \omega = \frac{eB}{mc} 
+\end{equation*}
+cioè il tempo per percorrere una semicirconferenza non dipende né dalla velocità della particella né dal raggio della circonferenza ed è quindi possibile programmare correttamente l'inversione della radiofrequenza.\\
+Man mano che la particella accelera, il raggio della sua orbita cresce, $r = v/\omega$: a ogni giro percorre un arco più lungo. Ma lo percorre anche più velocemente, e i due effetti si cancellano esattamente. Il tempo per fare mezzo giro è $\pi mc/eB$, identico dal centro al bordo della spirale. Quindi una radiofrequenza a frequenza fissa resta in sincronia con la particella per tutta la traiettoria, senza bisogno di regolare nulla. È questa cancellazione a rendere possibile la macchina.\\
+In regime relativistico abbiamo visto che vale invece
+\begin{equation}
+    \omega = \frac{eB}{\gamma m c}
+\end{equation}
+pertanto $\omega$ dipende esplicitamente dalla velocità della particella (a causa del fattore $\gamma$). Il periodo $T = 2\pi\gamma mc/eB$ aumenta a ogni giro, mentre la radiofrequenza continua alla cadenza iniziale. La particella arriva al gap sempre un po' in ritardo e a un certo punto la radiofrequenza inierà a rallentare la particella e non ad accelerarla. 
+
 \subsection{Sincrotrone}
+
+Il sincrotrone\mkeyword{sicrotrone} è un tipo di acceleratore di particelle circolare e ciclico, in cui il campo magnetico (necessario per curvare la traiettoria delle particelle) e il campo elettrico variabile (che accelera le particelle) sono sincronizzati con il fascio delle particelle stesse. Deriva dal ciclotrone, qui, però, il campo magnetico oppure la frequenza del campo elettrico sono variabili in funzione dell'aumentare dell'energia posseduta dalle particelle. Nel sincrotrone entrambi i campi sono controllati in modo da mantenere l'orbita del fascio di particelle all'interno di un contenitore a forma di toroide cavo all'interno del quale sia stato praticato il vuoto.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=Latex, x=0.85cm, y=0.85cm,
+        orb/.style={line width=0.6pt},
+        mag/.style={line width=2.2pt},
+        lead/.style={line width=0.4pt}]
+
+    % orbita chiusa (raggio fisso)
+    \draw[orb] (0,0) circle (3);
+
+    % dipoli curvanti
+    \foreach \a in {15,105,195,285}
+      \draw[mag] (\a:3) arc[start angle=\a, end angle=\a+60, radius=3];
+
+    % verso del fascio
+    \draw[orb,->] (260:3) arc[start angle=260, end angle=280, radius=3];
+
+    % cavita a radiofrequenza
+    \draw[fill=white, line width=0.7pt] (-0.50,2.72) rectangle (0.50,3.28);
+    \node[anchor=south, align=center, font=\small] at (0,3.42) {cavit\`a RF\\[-1pt] $\omega_{\mathrm{RF}}(t)$};
+
+    % raggio
+    \draw[lead, dashed] (0,0) -- (240:2.95);
+    \fill (0,0) circle (1.8pt);
+    \node[anchor=west, font=\small] at (240:1.55) {$R$ fisso};
+
+    % iniezione ed estrazione
+    \draw[->, line width=0.7pt] (-3.62,2.05) -- (-3.10,0.50);
+    \node[anchor=east, font=\small] at (-3.66,2.08) {iniezione};
+    \draw[->, line width=0.7pt] (3.10,0.50) -- (3.62,2.05);
+    \node[anchor=west, font=\small] at (3.66,2.08) {estrazione};
+
+    % etichetta dipoli
+    \draw[lead] (315:3.0) -- (3.45,-2.75);
+    \node[anchor=west, align=left, font=\small] at (3.48,-2.75) {dipoli curvanti\\[-1pt] $B(t)$};
+
+    \end{tikzpicture}
+    \caption{Schema di un sincrotrone}
+    \label{fig:sincrotrone}
+\end{figure}
+
+Un fatto particolarmente interessante del sincrotrone è la distribuzione angolare con cui irraggia. Considerando la \eqref{eq:distribuzione_angolare} nel regime in cui $\beta \to 1$ il denominatore domina e sviluppando in piccoli angoli $\beta \approx 1 - 1/2 \gamma^2$ e $\cos\theta \approx 1 - \theta^2/2$, quindi 
+\begin{equation}
+    \kappa = 1 - \beta \cos\theta \approx 1 - \left( 1 - \frac{1}{2\gamma^2} \right) \left( 1 - \frac{\theta^2}{2} \right) \approx \frac{1 + \gamma^2 \theta^2}{2\gamma^2}
+\end{equation} 
+Allora 
+\begin{equation}
+    \frac{dP}{d\Omega} \propto \frac{1}{(1 + \gamma^2 \theta^2)^5}
+\end{equation}
+Si capisce, quindi, che un osservatore fisso è illuminato soltanto mentre la velocità istantanea punta verso di lui entro $\sim1/\gamma$, cioè mentre la carica percorre un arco che sottende al centro l'angolo
+\begin{equation}
+    \Delta\theta \simeq \frac{2}{\gamma}
+\end{equation}
+
+È interessante studiare anche quali sono gli intervalli di tempo in cui l'osservatore riceve il segnale. \\
+Siano $A$ il primo punto della traiettoria la cui radiazione raggiunge l'osservatore e $B$ l'ultimo; siano $t'_A, t'_B$ gli istanti di emissione e $t_A, t_B$ quelli di ricezione. Sia $D$ la distanza da $A$ all'osservatore. Poiché l'arco $AB$ è piccolo, la corda coincide con l'arco e giace sostanzialmente lungo la linea di vista: il punto $B$ è dunque più vicino all'osservatore di una quantità $R\Delta\theta$. Pertanto
+\begin{equation}
+    t_A=t_A^{\prime}+\frac{D}{c} \quad , \quad t_B=t_B^{\prime}+\frac{D-R \Delta \theta}{c}
+\end{equation}
+Sottraendo membro a membro:
+\begin{equation}
+    \Delta t=t_B-t_A=\underbrace{\left(t_B^{\prime}-t_A^{\prime}\right)}_{R \Delta \theta / v}-\frac{R \Delta \theta}{c}=\frac{R \Delta \theta}{v}\left(1-\frac{v}{c}\right)
+\end{equation}
+ossia 
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+\label{eq:tempo_emi_tempo_oss}
+    \Delta t = \Delta t_{\text{em}} (1 - \beta)
+\end{equation}
+\end{tcolorbox}
+Il fattore $(1-\beta)$ è minuscolo. Razionalizzando,
+\begin{equation}
+    1-\beta = \frac{1-\beta^2}{1+\beta} = \frac{1}{\gamma^2(1+\beta)} \;\overset{\beta\to1}{\simeq}\; \frac{1}{2\gamma^2}
+\end{equation}
+
+\newpage
+Allora, sfruttando il fatto che $\Delta t_{\text{em}} = \Delta \theta /\omega_0 = 2/\gamma \cdot R/v \approx 2R/\gamma c$, possiamo sostituire in \eqref{eq:tempo_emi_tempo_oss} e ottenere 
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \Delta t=\underbrace{\frac{2 R}{\gamma c}}_{\text {collimamento }} \cdot \underbrace{\frac{1}{2 \gamma^2}}_{\text {compressione }}=\frac{R}{\gamma^3 c}
+\end{equation}
+\end{tcolorbox}
+
+Applicando infine la relazione fra durata del segnale e larghezza in frequenza, $\Delta\omega\,\Delta t\sim1$ (la stessa già usata per il dipolo oscillante e per il bremsstrahlung) si ricava la frequenza caratteristica dell'emissione
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+\label{eq:omega_critica}
+    \omega_c \sim \frac{1}{\Delta t} \sim \frac{\gamma^3 c}{R} \sim \gamma^3 \omega_0
+\end{equation}
+\end{tcolorbox}
+Lo spettro contiene dunque armoniche della frequenza di rivoluzione fino all'ordine $\gamma^3$: pur essendo il moto periodico, la radiazione non è monocromatica, perché il segnale ricevuto è un treno di impulsi molto più brevi del periodo. 
+
+Infine anche in questo caso è possibile trovare una formula esplicita per lo spettro in frequenza\footnote{La derivazione di questa formula non è stata fatta in classe, tuttavia è possibile trovarla nella sezione §14.6 di \cite{jackson}.}
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    \frac{d \mathcal{E}}{d \omega}=\frac{\sqrt{3} e^2 \gamma}{c} \frac{\omega}{\omega_c} \int_{\omega / \omega_c}^{\infty} K_{5 / 3}(x) d x, \quad \omega_c=\frac{3}{2} \gamma^3 \frac{c}{R}
+\end{equation}
+\end{tcolorbox}
+
+Graficamente
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=Latex, x=2.55cm, y=3.1cm,
+        ax/.style={line width=0.6pt,->},
+        fn/.style={line width=0.9pt},
+        gd/.style={dotted, line width=0.6pt}]
+
+    % assi
+    \draw[ax] (0,0) -- (3.80,0) node[below right, inner sep=2pt] {$\omega/\omega_c$};
+    \draw[ax] (0,0) -- (0,1.12);
+    \node[rotate=90, anchor=south] at (-0.15,0.56) {$d\mathcal{E}/d\omega$};
+
+    % tacche
+    \foreach \t/\l in {0.286/0.29, 1/1, 2/2, 3/3}
+      \draw (\t,0) -- (\t,-0.028) node[below, font=\footnotesize, inner sep=2pt] {$\l$};
+
+    % guide
+    \draw[gd] (0.286,0) -- (0.286,0.918);
+    \draw[gd] (1,0) -- (1,0.651);
+
+    % curva
+    \draw[fn, smooth] plot coordinates {
+     (0.001,0.2150) (0.002,0.2710) (0.004,0.3340) (0.008,0.4154) (0.015,0.5029) (0.025,0.5833)
+     (0.040,0.6628) (0.060,0.7332) (0.085,0.7922) (0.115,0.8393) (0.150,0.8747) (0.190,0.8992)
+     (0.235,0.9134) (0.286,0.9180) (0.340,0.9139) (0.420,0.8966) (0.500,0.8708) (0.580,0.8398)
+     (0.660,0.8056) (0.740,0.7698) (0.820,0.7332) (0.900,0.6966) (0.980,0.6604) (1.000,0.6514)
+     (1.200,0.5653) (1.400,0.4867) (1.600,0.4167) (1.800,0.3552) (2.000,0.3016) (2.200,0.2554)
+     (2.400,0.2158) (2.600,0.1819) (2.800,0.1530) (3.000,0.1286) (3.200,0.1079) (3.400,0.0904)
+     (3.600,0.0756)};
+
+    % andamento asintotico
+    \node[anchor=west, font=\small] at (1.85,0.52) {$\propto\sqrt{\omega}\,e^{-\omega/\omega_c}$};
+
+    \end{tikzpicture}
+    \caption{Spettro in frequenza della radiazione di sincrotrone. L'andamento è $\propto\omega^{1/3}$ a bassa frequenza e $\propto\sqrt{\omega}\,e^{-\omega/\omega_c}$ oltre il taglio.}
+    \label{fig:spettro_sincrotrone}
+\end{figure}
 
 \newpage
 
 \section{Perdite per irraggiamento nella materia}
 
-Due sezioni fa sezione è stata trovata una forma esplicita per la densità spettrale di emissione dell'energia nel caso di radiazione bremsstrahlung, questa descrive come una particella incidente irradia sotto l'azione di una \emph{singola} carica $Ze$.\\
+Due sezioni fa è stata trovata una forma esplicita per la densità spettrale di emissione dell'energia nel caso di radiazione bremsstrahlung, questa descrive come una particella incidente irradia sotto l'azione di una \emph{singola} carica $Ze$.\\
 Adesso passiamo al caso generale, supponiamo che la carica attraversi un blocco di materia in cui si hanno $n$ centri diffusori per unità di volume. 
 
 Come prima cosa fissiamo dei limiti sul parametro di impatto tali per cui continui a valere l'approssimazione di impulso e quindi la \eqref{eq:Ib}\footnote{A prima vista ridursi a questa approssimazione sembra una forzatura per applicare quanto trovato sopra anche a questo caso, tuttavia è possibile dimostrare che la perdita di energia per irraggiamento non è dominata da pochi urti che deviano in modo considerevole la particella ed è quindi lecito considerare solo i contributi dovuti agli urti in approssimazione di impulso.}. La presenza della theta di Heaviside ci impone che $\omega < v/b$, quindi 
