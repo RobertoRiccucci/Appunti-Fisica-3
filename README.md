@@ -1,5 +1,9 @@
 # Appunti di Fisica 3
 
+```
+Gli appunti non contengono ancora tutte le lezioni spiegate durante l'anno. 
+```
+
 Appunti del corso di **Fisica 3** tenuto dal prof. Giovanni Signorelli all'Università di Pisa, scritti in LaTeX.
 Il contenuto segue il programma svolto nell'anno accademico 2026/2027, per cui non è garantito che rimanga valido anche per gli anni successivi.
 
@@ -27,7 +31,7 @@ Gli appunti sono divisi in due parti.
 | 4. Effetto tunnel e decadimento $\alpha$| Legge di Geiger-Nuttall, Barriera Coulombiana, Modello di Gamow|
 | 5. Reazioni nucleari| Tipi di reazioni nucleari, Cross section di reazione|
 | 6. Raggio nucleare| Distribuzione della carica nucleare|
-| 7. Interazione di particelle cariche con materia| Formalismo relativistico, Campo elettrico di una carica in moto, Radiazione di una carica accelerata, Potenziali di Liénard-Wiechert, Irraggiamento nel dominio delle frequenze, Radiazione di una carica in un campo magnetico, Perdite per irraggiamento nella materia|
+| 7. Interazione di particelle cariche con materia| Formalismo relativistico, Campo elettrico di una carica in moto, Radiazione di una carica accelerata, Potenziali di Liénard-Wiechert, Irraggiamento nel dominio delle frequenze, Radiazione di una carica in un campo magnetico, Perdite per irraggiamento nella materia, Perdite per collisione|
 
 ### Esercitazioni
 

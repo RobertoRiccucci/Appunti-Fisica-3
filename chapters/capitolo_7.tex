@@ -1245,7 +1245,7 @@ pertanto $\omega$ dipende esplicitamente dalla velocità della particella (a cau
 
 \subsection{Sincrotrone}
 
-Il sincrotrone\mkeyword{sicrotrone} è un tipo di acceleratore di particelle circolare e ciclico, in cui il campo magnetico (necessario per curvare la traiettoria delle particelle) e il campo elettrico variabile (che accelera le particelle) sono sincronizzati con il fascio delle particelle stesse. Deriva dal ciclotrone, qui, però, il campo magnetico oppure la frequenza del campo elettrico sono variabili in funzione dell'aumentare dell'energia posseduta dalle particelle. Nel sincrotrone entrambi i campi sono controllati in modo da mantenere l'orbita del fascio di particelle all'interno di un contenitore a forma di toroide cavo all'interno del quale sia stato praticato il vuoto.
+Il sincrotrone\mkeyword{sincrotrone} è un tipo di acceleratore di particelle circolare e ciclico, in cui il campo magnetico (necessario per curvare la traiettoria delle particelle) e il campo elettrico variabile (che accelera le particelle) sono sincronizzati con il fascio delle particelle stesse. Deriva dal ciclotrone, qui, però, il campo magnetico oppure la frequenza del campo elettrico sono variabili in funzione dell'aumentare dell'energia posseduta dalle particelle. Nel sincrotrone entrambi i campi sono controllati in modo da mantenere l'orbita del fascio di particelle all'interno di un contenitore a forma di toroide cavo all'interno del quale sia stato praticato il vuoto.
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=Latex, x=0.85cm, y=0.85cm,
@@ -1466,3 +1466,333 @@ si vede che $\rho X_0$ non dipende dalla densità. Conviene quindi definire la l
     \caption{Lunghezza di radiazione per alcuni materiali. I valori di $X_0$ in g/cm$^2$ sono quelli tabulati dal PDG; quelli in cm si ottengono dividendo per la densità. L'ultima riga mostra lo scaling atteso $X_0 \propto A/Z^2$.}
     \label{tab:X0}
 \end{table}
+
+\newpage
+
+\section{Perdite per collisione}
+
+Nell'introduzione a questo capitolo avevamo annunciato due meccanismi con cui una particella carica cede energia al mezzo che attraversa: l'irraggiamento e l'interazione coulombiana con le cariche del mezzo. Finora abbiamo sviluppato interamente il primo, fino alla lunghezza di radiazione.\\
+Abbiamo visto come l'irraggiamento sia dovuto all'interazione della particella con i nuclei che formano il mezzo, tuttavia una particella carica che attraversa la materia interagisce molto più frequentemente con gli elettroni atomici, e lo fa senza irraggiare: li eccita e li ionizza. È questo, per la quasi totalità delle particelle, il canale dominante. \\
+
+Consideriamo un assorbitore di spessore $dx$ abbastanza piccolo perché la particella ne esca con energia $E_{out} \approx E_{in}$, in questo modo possiamo parlare di perdita di energia a energia fissata e definire il potere frenante\mkeyword{potere frenante} come
+\begin{equation}
+    S(x) = -\frac{dE}{dx} 
+\end{equation}
+$S$ così definito, però, dipende dalla densità del mezzo: in un gas e nel corrispondente solido la perdita per unità di lunghezza è diversa solo perché è diverso il numero di atomi incontrati. Allora conviene normalizzare rispetto alla densità e definire il potere frenante massico\mkeyword{potere frenante massico}
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    S_{\rho}(x) = -\frac{1}{\rho} \frac{dE}{dx} 
+\end{equation}
+\end{tcolorbox}
+Adesso dobbiamo trovare un modo per calcolare l'energia ceduta da una particella agli elettroni in un mezzo. 
+
+\subsection{Modello di Bohr}
+
+Un primo modello che permette di stimare l'energia ceduta da una particella pesante di carica $ze$ e massa $M$ è il modello di Bohr.\\
+Il modello classico di Bohr poggia su cinque ipotesi:
+\begin{enumerate}
+    \item \emph{Proiettile pesante}: $M \gg m_e$. L'urto con un elettrone non devia apprezzabilmente il proiettile, che procede in linea retta.
+    \item \emph{Velocità costante}: la perdita di energia di un singolo urto è piccolissima, dunque $\mathbf{v}$ è costante durante l'interazione.
+    \item \emph{Elettrone libero}: l'energia trasferita è molto maggiore dell'energia di legame, quindi l'elettrone può essere trattato come libero. 
+    \item \emph{Elettrone fermo}: durante l'urto l'elettrone non si sposta apprezzabilmente, quindi il campo va valutato sulla sua posizione iniziale. 
+    \item \emph{Urti indipendenti}: il mezzo è sufficientemente rarefatto perché gli elettroni rispondano uno alla volta e si possa sommare incoerentemente sui parametri d'urto. 
+\end{enumerate}
+
+\newpage
+Fissiamo il parametro d'urto $b$ e poniamo l'origine dei tempi nell'istante in cui la particella e l'elettrone hanno distanza minima, in modo che la distanza tra i due sia $\sqrt{b^2 + v^2 t^2}$. 
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex, scale=1.15]
+  % --- traiettoria del proiettile
+  \draw[->,thick] (-2.9,0) -- (3.0,0);
+  \node[anchor=west] at (3.05,0) {$v$};
+
+  % --- proiettile
+  \filldraw (1.3,0) circle (2.2pt);
+  \node[anchor=south west,font=\small] at (1.36,0.06) {$Ze$};
+
+  % --- elettrone
+  \filldraw (0,-2.2) circle (1.8pt);
+  \node[anchor=north east,font=\small] at (-0.03,-2.26) {$m_e$};
+
+  % --- congiungente (direzione della forza, che e' centrale)
+  \draw[dashed] (0,-2.2) -- (1.3,0);
+  \node[anchor=south east,font=\small] at (0.94,-0.46) {$r$};
+
+  % --- parametro d'urto, quotato a sinistra
+  \draw[dashed,thin] (0,0) -- (0,-0.90);
+  \draw[dotted,thin] (0,-2.2) -- (-1.00,-2.2);
+  \draw[<->] (-0.88,0) -- (-0.88,-2.2);
+  \node[anchor=east,font=\small] at (-0.92,-1.1) {$b$};
+
+  % --- cammino percorso
+  \draw[dashed,thin] (0,0.05) -- (0,0.78);
+  \draw[dashed,thin] (1.3,0.05) -- (1.3,0.78);
+  \draw[<->] (0,0.66) -- (1.3,0.66);
+  \node[anchor=south,font=\small] at (0.65,0.64) {$vt$};
+
+  % --- scomposizione della forza
+  \draw[dashed,thin,gray] (0.66,-2.2) -- (0.66,-1.08);
+  \draw[dashed,thin,gray] (0,-1.08) -- (0.66,-1.08);
+  \draw[->,very thick] (0,-2.2) -- (0,-1.08);
+  \node[anchor=east,font=\small] at (-0.06,-1.45) {$F_\perp$};
+  \draw[->,very thick,gray] (0,-2.2) -- (0.66,-2.2);
+  \node[anchor=north,font=\small,gray] at (0.48,-2.26) {$F_\parallel$};
+  \draw[->,very thick] (0,-2.2) -- (0.66,-1.08);
+  \node[anchor=south east,font=\small] at (0.70,-1.14) {$\mathbf{F}$};
+\end{tikzpicture}
+\caption{Geometria della collisione coulombiana, all'istante $t>0$.}
+\label{fig:coll}
+\end{figure}
+
+Il campo elettrico di una carica in moto uniforme l'abbiamo già trovato ed è \eqref{eq:campo_S}, che nel nostro caso diventa 
+\begin{equation}
+    E_{\perp}(t) = \frac{ze \gamma b}{(b^2 + \gamma^2 v^2 t^2)^{3/2}}
+\end{equation}
+La componente longitudinale è dispari rispetto a $t \to - t$ e il suo integrale si annulla, quindi la variazione totale della componente longitudinale della velocità è nulla. Resta solo 
+\begin{equation}
+    \Delta p_{\perp} = \int_{-\infty}^{\infty} eE_{\perp}(t) dt = ze^2 \gamma \int_{-\infty}^{\infty} \frac{dt}{(b^2 + \gamma^2 v^2 t^2)^{3/2}}
+\end{equation}
+con la sostituzione $\gamma v t = b \tan \theta$ l'integrale diventa $\int \cos \theta d\theta / b^2 \gamma v = 2/(b^2 \gamma v)$, e si ottiene 
+\begin{equation}
+    \Delta p_{\perp} = \frac{2ze^2}{bv}
+\end{equation}
+L'elettrone resta non relativistico nella maggior parte degli urti, quindi possiamo scrivere la sua variazione di energia come  
+\begin{equation}
+    \Delta E(b) = \frac{\Delta p_{\perp}^2}{2m_e} = \frac{2z^2 e^4}{m_e v^2 b^2}
+\end{equation}
+
+Se adesso vogliamo passare dalla perdita di energia per ciascuna collisione alla perdita di energia nel mezzo basta considerare tutti gli elettroni incontrati. In un cammino $dx$ la particella attraversa un guscio cilindrico di raggio $b$, spessore $db$ e volume $dV = 2\pi b \, db \, dx$ che contiene $n_e dV$ elettroni, con $n_e$ la densità elettronica del mezzo. Allora 
+\begin{equation}
+    - dE = n_e \Delta E(b) 2\pi b \, db \, dx \quad \implies \quad -\frac{dE}{dx} = \frac{4\pi z^2 e^4}{m_e v^2} n_e \int_{\text{b}_{min}}^{\text{b}_{max}} \frac{db}{b}
+\end{equation}
+da cui si ottiene
+\begin{equation}
+    -\frac{dE}{dx} = \frac{4\pi z^2 e^4}{m_e v^2} n_e \ln{\left( \frac{\text{b}_{max}}{\text{b}_{min}} \right)}
+\label{eq:modello_Bohr_prima}
+\end{equation}
+Adesso dobbiamo trovare gli estremi affinché le ipotesi del modello siano valide. 
+
+\newpage
+
+Per parametri di impatto troppo piccoli l'energia trasferita crescerebbe senza limite, mentre la cinematica impone un massimo $T_{max}$. Imponendo $\Delta E(b_{min}) = T_{max}$ si ottiene $b_{min} = \sqrt{2z^2 e^4/(m_e v^2 T_{max})}$.
+
+Per parametri di impatto troppo grandi cade invece l'ipotesi 3. Il campo $E_{\perp}(t)$ è apprezzabile finché $\gamma^2 v^2 t^2 \leq b^2$, cioè per un tempo $\tau \sim b/\gamma v$, mentre l'elettrone legato percorre la propria orbita con periodo $1/\bar{\nu}$. 
+Se $\tau \gg 1/\bar{\nu}$ l'elettrone compie molte orbite mentre il campo varia: la perturbazione è adiabatica\footnote{Un elettrone legato è un oscillatore di frequenza
+propria $\omega_0 \simeq 2\pi\bar{\nu}$, e per un oscillatore inizialmente
+fermo l'energia assorbita da una forza impulsiva vale esattamente
+$\Delta E = |\tilde{F}(\omega_0)|^2 / 2m_e$: conta solo la componente di
+Fourier della forza \emph{alla sua frequenza}. Un impulso di durata $\tau$ ha
+spettro piatto fino a $\omega \sim 1/\tau$ e poi esponenzialmente soppresso,
+quindi per $\omega_0 \tau \gg 1$ non c'è nulla che l'elettrone possa
+assorbire.}, l'elettrone non assorbe energia netta. L'urto è efficace solo se $\tau \leq 1/\bar{\nu}$, da cui
+\begin{equation}
+    b_{max} \sim \frac{\gamma v}{\bar{\nu}} = \frac{\gamma v \hbar}{I}
+\end{equation}
+dove $I \equiv \hbar \bar{\nu}$ è il potenziale di ionizzazione medio\mkeyword{potenziale di ionizzazione medio} del
+mezzo, unico parametro che dipende direttamente dal mezzo considerato.
+
+Sostintuendo quanto trovato si ottiene 
+\begin{equation}
+    \ln\left( \frac{b_{max}}{b_{min}} \right) \approx \ln\left( \frac{T_{max}}{I} \right)
+\end{equation}
+Tuttavia è possibile trovare una forma ancora più esplicita calcolando $T_{max}$. 
+
+\subsection*{Massimo trasferimento di energia}
+
+Siano $K^{\mu}$ il quadrimpulso del proiettile
+(massa $M$) e $P^{\mu} = (m_e c, \mathbf{0})$ quello dell'elettrone
+bersaglio, inizialmente fermo; gli apici indicano lo stato finale, e
+l'energia cinetica ceduta all'elettrone è $T = E'_e - m_ec^2$. L'idea è
+calcolare la quantità
+\begin{equation}
+    \left( K' - K \right)^{\mu} \left( K' - K \right)_{\mu}
+\end{equation}
+che è un invariante, in due sistemi di riferimento diversi, e uguagliare i
+due risultati.
+
+Nel sistema di riferimento del laboratorio la conservazione del quadrimpulso dà
+$(K' - K)^\mu = (P - P')^\mu$, quindi possiamo usare l'elettrone al posto del
+proiettile, il che conviene perché l'elettrone parte fermo. Sviluppando il
+quadrato e usando $P^\mu P_\mu= P'^\mu P'_\mu = m_e^2c^2$,
+\begin{equation}
+    \left( P^\mu - P'^\mu \right)^2 = 2m_e^2c^2 - 2 \, P^\mu P'_\mu
+\end{equation}
+Il prodotto scalare si calcola subito, perché $\mathbf{P} = \mathbf{0}$ annulla la parte spaziale:
+\begin{equation}
+    P^\mu P'_{\mu} = P^0 P'^0 - \mathbf{P} \cdot \mathbf{P}'
+    = \left( m_e c \right) \frac{m_e c^2 + T}{c} = m_e^2c^2 + m_e T
+\end{equation}
+I due termini $m_e^2c^2$ si cancellano e resta
+\begin{equation}
+    \left( K' - K \right)^{\mu} \left( K' - K \right)_{\mu} \Big|_{\text{LAB}} = -2 \, m_e T
+\end{equation}
+cioè l'invariante è, a meno del fattore $-2m_e$, proprio l'energia ceduta.
+
+Spostiamoci ora nel sistema di riferimento del centro di massa. Qui l'urto elastico ha una descrizione
+banale: le due particelle ripartono con impulsi opposti dello stesso modulo
+$p^{*}$, ruotati di un angolo $\theta^{*}$. In particolare le energie non
+cambiano, $E^{*\prime} = E^{*}$, e la componente temporale di $(K' - K)^\mu$ è
+nulla:
+\begin{equation}
+    \left(K' - K \right)^{\mu} \left( K' - K \right)_{\mu} \Big|_{\text{CM}}
+    = - \left| \mathbf{K}^{*\prime} - \mathbf{K}^{*} \right|^2
+\end{equation}
+Poiché i due moduli sono uguali a $p^{*}$, la differenza è massima quando l'angolo di rotazione è $\theta^* = \pi$, cioè quando si ha una "riflessione" totale $\mathbf{K}^{*\prime} = -\mathbf{K}^{*}$, e vale $2p^{*}$.
+Dunque il valore estremo dell'invariante è $-4p^{*2}$.
+
+Uguagliando si ottiene $2 m_e T_{max} = 4 p^{*2}$, cioè $T_{max} = 2p^{*2}/m_e$. \\
+Esprimendo $p^*$ nelle variabili del laboratorio si ha
+\begin{equation}
+    p^{*2} = \frac{m_e^2 c^2 \beta^2 \gamma^2}
+                  {1 + 2\gamma \, m_e/M + \left( m_e/M \right)^2}
+\end{equation}
+da cui si ottiene la forma esatta di $T_{max}$
+\begin{equation}
+    T_{max} = \frac{2 m_e c^2 \beta^2 \gamma^2}
+                   {1 + 2\gamma \, m_e/M + \left( m_e/M \right)^2}
+\end{equation}
+Per un proiettile pesante, finché $\gamma \ll M/2m_e$, il denominatore vale $1$ e quindi 
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    T_{max} \simeq 2 m_e c^2 \beta^2 \gamma^2
+\end{equation}
+\end{tcolorbox}
+
+Adesso possiamo sostituire nella \eqref{eq:modello_Bohr_prima} tutto quello che abbiamo trovato e ottenere la formula di Bohr\mkeyword{formula di Bohr}
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    -\frac{dE}{dx} = \frac{4\pi z^2 e^4}{m_e v^2} n_e \ln\left( \frac{2m_e c^2 \beta^2 \gamma^2}{I} \right)
+\end{equation}
+\end{tcolorbox}
+
+Come detto a inzio sezione, però, più che al potere frenante siamo interessati al potere frenante massico, cioè a $- (1/\rho) dE/dx$. Per ottenere questa forma conviene esplicitare $n_e$.\\
+Il numero di atomi per unità di volume è 
+\begin{equation}
+    n_a = \frac{\rho N_A}{A}
+\end{equation}
+e dato che ogni atomo contribuisce con Z elettroni si ha 
+\begin{equation}
+    n_e = Z n_a = \frac{Z}{A} \rho N_A
+\end{equation}
+e introducendo il raggio classico dell'elettrone $r_e = e^2/m_e c^2$ si ottiene
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    -\frac{1}{\rho} \frac{dE}{dx} = K z^2 \frac{Z}{A} \frac{1}{\beta^2} \ln \left( \frac{2 m_e c^2 \beta^2 \gamma^2}{I} \right) \quad , \quad K \equiv 4\pi N_A r_e^2 m_e c^2
+\label{eq:formula_Bohr_massica}
+\end{equation}
+\end{tcolorbox}
+
+In particolare si ha $K \approx 0.307 \, \text{MeV cm}^2/\text{mol}$ e poiché $Z/A \approx 0.5$ per quasi tutti i materiali il prefattore $KZ/A$ vale circa $0.15 \, \text{MeV cm}^2/g$ per ogni mezzo. Il logaritmo, per valori tipici, vale $6-7$. 
+
+\subsection{Formula di Bethe-Bloch}
+
+La \eqref{eq:formula_Bohr_massica} è ancora incompleta, perché abbiamo trascurato due effetti che corrispondono alla caduta delle ipotesi $5$ e $3$. \\
+
+L'ipotesi 5 (urti indipendenti) è falsa in un mezzo denso. Il campo del proiettile polarizza il mezzo e gli elettroni lontani vedono un campo schermato, non quello della particella come se fosse nel vuoto. Lo schermo taglia il contributo dei grandi parametri d'urto, cioè riduce $b_{max}$, cioè sottrae al logaritmo una quantità $\delta/2$. Poiché la componete ortogonale del campo cresce come $\gamma$, l'effetto è tanto più importante quanto più la particella è relativistica, infatti, come vedremo, questo è l'effetto che spegne la risalita relativistica.\\
+Asintoticamente $\delta(\gamma \beta)/2$ tende a $\ln(\gamma \beta)$, dunque la correzione cancella esattamente parte del logaritmo già presente e la curva si appiattisce su quello che prende il nome di plateau di Fermi\mkeyword{plateau di Fermi}. \\
+
+L'ipotesi 3 (elettrone libero) cade a basse velocità, quando $v$ diventa confrontabile con la velocità orbitale degli elettroni delle shell interne. Questi non possono essere considerati bersagli liberi e il loro contributo va sottratto introducendo la correzione $-C/Z$. Questa correzione è rilevante per $\beta \gamma \leq 0.3$. \\
+
+Infine va aggiunto anche il termine $-\beta^2$, che non viene dal modello classico ma viene dal calcolo quantistico completo. \\
+
+Con tutte queste considerazioni otteniamo la formula di Bethe-Bloch\mkeyword{formula di Bethe-Bloch}
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    -\frac{1}{\rho} \frac{dE}{dx} = Kz^2 \frac{Z}{A} \frac{1}{\beta^2} \left[ \ln\left( \frac{2m_e c^2 \beta^2 \gamma^2}{I} \right) - \beta^2 - \frac{\delta(\beta \gamma)}{2} - \frac{C}{Z} \right]
+\label{eq:formula_Bethe-Bloch}
+\end{equation}
+\end{tcolorbox}
+
+Il termine $-C/Z$ spesso non compare. Nei casi in cui non compare l'equazione è dichiarata valida per $0.1 \lesssim \beta\gamma \lesssim 1000$, dominio in cui la correzione di shell vale circa l'$1\%$ ed è quindi omessa. \\
+Non considerando questo termine l'equazione di Bethe-Bloch diventa
+\begin{equation}
+    -\frac{1}{\rho} \frac{dE}{dx} = Kz^2 \frac{Z}{A} \frac{1}{\beta^2} \left[ \ln\left( \frac{2m_e c^2 \beta^2 \gamma^2}{I} \right) - \beta^2 - \frac{\delta(\beta \gamma)}{2} \right]
+\end{equation}
+
+\newpage
+
+\subsection{Lettura della curva di Bethe-Bloch}
+
+Passiamo adesso all'analisi delle varie regioni della curva data dalla \eqref{eq:formula_Bethe-Bloch}. 
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[
+  width=12.4cm, height=7.4cm,
+  xlabel={$\beta\gamma = p/Mc$},
+  ylabel={$-\dfrac{1}{\rho}\dfrac{dE}{dx}$\ \ \small[MeV\,g$^{-1}$cm$^2$]},
+  xmin=0.25, xmax=3000, ymin=1, ymax=40,
+  xtick={0.1,1,10,100,1000}, xticklabels={$0.1$,$1$,$10$,$10^2$,$10^3$},
+  ytick={1,2,3,5,10,20,40}, yticklabels={$1$,$2$,$3$,$5$,$10$,$20$,$40$},
+  grid=both, grid style={gray!16},
+  tick label style={font=\small}, label style={font=\small},
+]
+% --- asintoto 1/beta^2 (parentesi quadra congelata a 8)
+\addplot[gray, densely dashed, thick] coordinates {
+      (0.3214,11.97) (0.4133,7.686) (0.5313,5.093) (0.6831,3.524) (0.8783,2.575) (1.129,2)
+      (1.452,1.653) (1.867,1.443) (2.4,1.316)};
+% --- stesso calcolo senza effetto densita'
+\addplot[gray, densely dotted, thick] coordinates {
+      (4,1.47) (6.219,1.54) (9.669,1.638) (15.03,1.748) (23.37,1.863) (36.34,1.977)
+      (56.5,2.091) (87.85,2.202) (136.6,2.309) (212.4,2.414) (330.2,2.515) (513.4,2.614)
+      (798.2,2.711) (1241,2.807) (1930,2.902) (3000,2.996)};
+% --- curva completa
+\addplot[black, very thick] coordinates {
+      (0.25,12.45) (0.308,9.075) (0.3795,6.665) (0.4676,4.958) (0.5761,3.762) (0.7099,2.934)
+      (0.8746,2.367) (1.078,1.985) (1.328,1.733) (1.636,1.573) (2.016,1.477) (2.484,1.426)
+      (3.06,1.405) (3.77,1.404) (4.645,1.417) (5.724,1.439) (7.052,1.468) (8.689,1.5)
+      (10.71,1.533) (13.19,1.568) (16.25,1.604) (20.02,1.639) (24.67,1.673) (30.4,1.707)
+      (37.45,1.74) (46.15,1.771) (56.86,1.801) (70.06,1.831) (86.32,1.858) (106.4,1.885)
+      (131,1.91) (161.5,1.934) (198.9,1.957) (245.1,1.978) (302,1.999) (372.1,2.018)
+      (458.4,2.037) (564.9,2.055) (696,2.073) (857.5,2.089) (1057,2.106) (1302,2.122)
+      (1604,2.137) (1976,2.153) (2435,2.168) (3000,2.183)};
+\node[gray, font=\small, anchor=west] at (axis cs:0.27,16) {$\propto 1/\beta^2$};
+\draw[<-] (axis cs:3.45,1.31) -- (axis cs:4.35,1.10);
+\node[font=\small, anchor=west] at (axis cs:4.55,1.08) {minimo di ionizzazione};
+\draw[<-] (axis cs:60,1.95) -- (axis cs:30,3.1)
+  node[anchor=south east,font=\small] {risalita relativistica};
+\node[gray,font=\small,anchor=south east] at (axis cs:2600,2.9) {senza $\delta$};
+\draw[<-] (axis cs:1400,2.12) -- (axis cs:900,1.45)
+  node[anchor=north,font=\small] {plateau di Fermi};
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{Potere frenante massico di un muone nel rame, calcolato dalla \eqref{eq:formula_Bethe-Bloch}}
+\label{fig:bethe_bloch}
+\end{figure}
+
+\subsection*{Regime $1/\beta^2$}
+
+A basse energie il prefattore $1/\beta^2$ domina su tutto. Più la particella è lenta, più a lungo resta vicina a ciascun elettrone, più impulso gli trasferisce. È il regime in cui si trovano le particelle $\alpha$ ed è la ragione per cui esse hanno percorsi brevissimi. 
+
+\subsection*{Minimo di ionizzazione}
+
+Cerchiamo analiticamente il minimo della funzione. Poniamo 
+\begin{equation*}
+    u \equiv \beta \gamma \quad ,\quad \frac{1}{\beta^2} = \frac{u^2 + 1}{u^2} \quad , \quad L \equiv \ln \frac{2m_e c^2}{I}
+\end{equation*}
+Quindi la \eqref{eq:formula_Bethe-Bloch} può essere scritta come 
+\begin{equation}
+    \frac{S(u)}{C} = \frac{u^2 + 1}{u^2} [\ln u^2 + L] - 1 \quad , \quad C = \frac{Kz^2Z}{A}
+\end{equation}
+Il minimo di trova quando $dS/du = 0$, quindi derivando e uguagliando a zero si trova
+\begin{tcolorbox}[colback=black!5!white, colframe=black!45!white, boxrule=0.8pt]
+\begin{equation}
+    u^2 = (L + 1) + \ln u^2
+\end{equation}
+\end{tcolorbox}
+Questa equazione è risolvibile graficamente, inoltre è possibile dare una stima della soluzione sfruttando il fatto che il logaritmo sale molto lentamente e quindi si ha 
+\begin{equation}
+    u^2 \approx L + 1 + \ln(L + 1)
+\end{equation}
+Per valori tipici $L + 1 \approx 7 - 10$ (il valore dipende solo logaritmicamente dal materiale attraverso $I$) e quindi di ha che 
+\begin{equation}
+    (\beta \gamma)_{min} \approx 3 - 3.5 
+\end{equation}
+In modo praticamente indipendente dal materiale. Una particella con $\beta \gamma \approx 3$ si chiama particella al minimo di ionizzazione\mkeyword{particella al minimo di ionizzazione}. 
+
+\subsection*{Risalita relativistica e plateau}
+
+Oltre il minimo il logaritmo $\ln(\beta^2\gamma^2)$ torna a crescere mentre $1/\beta^2 \to 1$ e quindi la curva inizia a risalire. Questa risalita è legata all'aumento del campo elettrico perpendicolare (che va come $\gamma$) che rende efficaci parametri d'urto sempre maggiori. Il termine $\delta/2$, però, ferma questa risalita e porta al plateau di Fermi. 

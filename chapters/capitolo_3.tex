@@ -38,19 +38,21 @@ A distanze molto minori della scala caratteristica l'esponenziale vale circa $1$
 \begin{tikzpicture}
 \begin{axis}[
     width=9.5cm, height=5.4cm,
-    axis lines=left, axis line style={-latex},
+    axis x line=middle, axis y line=left,
+    axis line style={-latex},
     xlabel={$r$}, ylabel={$V(r)$},
     xlabel style={at={(ticklabel* cs:1)}, anchor=west},
     ylabel style={at={(ticklabel* cs:1)}, anchor=south west, rotate=-90},
-    xmin=0, xmax=5.2, ymin=0, ymax=5.2,
+    xmin=0, xmax=5.2, ymin=-5.2, ymax=0.9,
     xtick={1}, xticklabels={$\lambda$}, ytick=\empty,
+    x tick label style={anchor=south, yshift=2pt},
     clip=false,
 ]
-\addplot[gray, thick, domain=0.2:5, samples=200] {1/x};
-\node[anchor=west, font=\small, gray] at (axis cs:2.5,0.75) {$V_C \sim g/r$};
-\addplot[black, very thick, domain=0.2:5, samples=200] {exp(-x)/x};
-\node[anchor=west, font=\small] at (axis cs:1.55,1.3) {$V_Y \sim g \cdot e^{-r/\lambda}/r$};
-\draw[dashed, gray] (axis cs:1,0) -- (axis cs:1,5.2);
+\addplot[gray, thick, domain=0.2:5, samples=200] {-1/x};
+\node[anchor=west, font=\small, gray] at (axis cs:2.60,-0.62) {$V_C \sim g/r$};
+\addplot[black, very thick, domain=0.2:5, samples=200] {-exp(-x)/x};
+\node[anchor=west, font=\small] at (axis cs:1.50,-1.48) {$V_Y \sim g \cdot e^{-r/\lambda}/r$};
+\draw[dashed, gray] (axis cs:1,0) -- (axis cs:1,-5.2);
 \end{axis}
 \end{tikzpicture}
 \caption{Potenziale di Yukawa}
